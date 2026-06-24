@@ -74,3 +74,20 @@ def test_import_openlibrary_case(monkeypatch):
 
     assert data["imported"] is True
     assert data["case"]["title"] == "A Study in Scarlet"
+
+def test_get_case_by_id():
+    response = client.get("/cases/speckled_band")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["id"] == "speckled_band"
+    assert data["title"] == "Пёстрая лента"
+
+
+def test_get_case_by_unknown_id():
+    response = client.get("/cases/unknown_case")
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Case not found"

@@ -1,7 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from app.cases import load_cases
+from app.cases import get_case_by_id, load_cases
 from app.matcher import find_matches
 from scripts.import_openlibrary import add_case, build_case_from_work, fetch_work_by_title
 
@@ -34,6 +34,14 @@ def get_cases():
         "cases": cases,
     }
 
+@app.get("/cases/{case_id}")
+def get_case(case_id: str):
+    case = get_case_by_id(case_id)
+
+    if case is None:
+        raise HTTPException(status_code=404, detail="Case not found")
+
+    return case
 
 @app.post("/match")
 def match_case(request: MatchRequest):
