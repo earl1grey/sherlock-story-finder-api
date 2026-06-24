@@ -39,3 +39,38 @@ def test_get_cases():
     assert len(data["cases"]) == data["count"]
     assert "title" in data["cases"][0]
     assert "summary" in data["cases"][0]
+
+def test_import_openlibrary_case(monkeypatch):
+    fake_work = {
+        "title": "A Study in Scarlet",
+        "first_publish_year": 1887,
+        "subject": ["Sherlock Holmes", "Detective fiction"],
+        "key": "/works/OL123W",
+    }
+
+    def fake_fetch_work_by_title(title):
+        return fake_work
+
+    def fake_add_case(case):
+        return True
+
+    monkeypatch.setattr(
+        "app.api.fetch_work_by_title",
+        fake_fetch_work_by_title,
+    )
+    monkeypatch.setattr(
+        "app.api.add_case",
+        fake_add_case,
+    )
+
+    response = client.post(
+        "/import/openlibrary",
+        json={"title": "A Study in Scarlet"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["imported"] is True
+    assert data["case"]["title"] == "A Study in Scarlet"

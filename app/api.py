@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 from app.cases import load_cases
 from app.matcher import find_matches
+from scripts.import_openlibrary import add_case, build_case_from_work, fetch_work_by_title
 
 
 app = FastAPI(
@@ -13,6 +14,10 @@ app = FastAPI(
 
 class MatchRequest(BaseModel):
     query: str
+
+
+class ImportRequest(BaseModel):
+    title: str
 
 
 @app.get("/")
@@ -38,4 +43,32 @@ def match_case(request: MatchRequest):
     return {
         "query": request.query,
         "matches": matches,
+    }
+
+
+@app.post("/import/openlibrary")
+def import_openlibrary_case(request: ImportRequest):
+    work = fetch_work_by_title(request.title)
+
+    if work is None:
+        return {
+            "imported": False,
+            "message": "No work found or request failed.",
+            "title": request.title,
+        }
+
+    case = build_case_from_work(work)
+    added = add_case(case)
+
+    if not added:
+        return {
+            "imported": False,
+            "message": "Case already exists.",
+            "case": case,
+        }
+
+    return {
+        "imported": True,
+        "message": "Case imported successfully.",
+        "case": case,
     }
