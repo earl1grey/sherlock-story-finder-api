@@ -1,6 +1,7 @@
 import argparse
 import json
 from pathlib import Path
+import time
 
 import requests
 
@@ -31,12 +32,16 @@ def normalize_id(text):
 
 
 def fetch_work_by_title(title):
-    response = requests.get(
-        SEARCH_URL,
-        params={"title": title, "author": "Arthur Conan Doyle", "limit": 1},
-        timeout=10,
-    )
-    response.raise_for_status()
+    try:
+        response = requests.get(
+            SEARCH_URL,
+            params={"title": title, "author": "Arthur Conan Doyle", "limit": 1},
+            timeout=20,
+        )
+        response.raise_for_status()
+    except requests.RequestException as error:
+        print(f"Request failed for '{title}': {error}")
+        return None
 
     data = response.json()
     docs = data.get("docs", [])
@@ -85,26 +90,58 @@ def add_case(case):
 
     return True
 
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("title", help="Sherlock Holmes story title")
-    args = parser.parse_args()
-
-    work = fetch_work_by_title(args.title)
+def import_title(title):
+    work = fetch_work_by_title(title)
 
     if work is None:
-        print("No work found.")
-        return
+        print(f"No work found: {title}")
+        return False
 
     case = build_case_from_work(work)
     added = add_case(case)
 
     if added:
         print(f"Added: {case['title']}")
-    else:
-        print(f"Already exists: {case['title']}")
+        return True
 
+    print(f"Already exists: {case['title']}")
+    return False
+
+def import_titles_from_file(path):
+    titles_path = Path(path)
+
+    with open(titles_path, "r", encoding="utf-8") as file:
+        titles = [
+            line.strip()
+            for line in file
+            if line.strip()
+        ]
+
+    added_count = 0
+
+    for title in titles:
+        if import_title(title):
+            added_count += 1
+
+        time.sleep(1)
+
+    print(f"Imported {added_count} new cases.")
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("title", nargs="?", help="Sherlock Holmes story title")
+    parser.add_argument("--file", help="Path to file with titles")
+    args = parser.parse_args()
+
+    if args.file:
+        import_titles_from_file(args.file)
+        return
+
+    if args.title:
+        import_title(args.title)
+        return
+
+    print("Provide a title or use --file.")
 
 if __name__ == "__main__":
     main()

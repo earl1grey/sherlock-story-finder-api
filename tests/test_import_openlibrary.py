@@ -1,4 +1,10 @@
-from scripts.import_openlibrary import build_case_from_work, normalize_id
+from pathlib import Path
+
+from scripts.import_openlibrary import (
+    build_case_from_work,
+    import_titles_from_file,
+    normalize_id,
+)
 
 
 def test_normalize_id():
@@ -19,3 +25,23 @@ def test_build_case_from_work():
     assert case["title"] == "A Study in Scarlet"
     assert case["source"] == "Open Library"
     assert "Sherlock Holmes" in case["keywords"]
+
+
+def test_import_titles_file_can_be_read(tmp_path, monkeypatch):
+    titles_file = tmp_path / "titles.txt"
+    titles_file.write_text("A Study in Scarlet\n", encoding="utf-8")
+
+    imported_titles = []
+
+    def fake_import_title(title):
+        imported_titles.append(title)
+        return True
+
+    monkeypatch.setattr(
+        "scripts.import_openlibrary.import_title",
+        fake_import_title,
+    )
+
+    import_titles_from_file(Path(titles_file))
+
+    assert imported_titles == ["A Study in Scarlet"]

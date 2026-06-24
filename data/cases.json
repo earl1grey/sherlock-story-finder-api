@@ -46,5 +46,77 @@
     "summary": "First published in 1887.",
     "source": "Open Library",
     "source_url": "https://openlibrary.org/works/OL262496W"
+  },
+  {
+    "id": "the_sign_of_four",
+    "title": "The Sign of Four",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1889.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL262438W"
+  },
+  {
+    "id": "the_hound_of_the_baskervilles",
+    "title": "The Hound of the Baskervilles",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1900.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL262454W"
+  },
+  {
+    "id": "the_valley_of_fear",
+    "title": "The Valley of Fear",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1914.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL262505W"
+  },
+  {
+    "id": "the_adventures_of_sherlock_holmes_[12_stories]",
+    "title": "The Adventures of Sherlock Holmes [12 stories]",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1892.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL262421W"
+  },
+  {
+    "id": "the_oxford_sherlock_holmes_(adventures_of_sherlock_holmes_/_case-book_of_sherlock_holmes_/_his_last_hour_/_hound_of_the_baskervilles_/_memoirs_of_sherlock_holmes_/_return_of_sherlock_holmes_/_sign_of_four_/_study_in_scarlet_/_valley_of_fear)",
+    "title": "The Oxford Sherlock Holmes (Adventures of Sherlock Holmes / Case-Book of Sherlock Holmes / His Last Hour / Hound of the Baskervilles / Memoirs of Sherlock Holmes / Return of Sherlock Holmes / Sign of Four / Study in Scarlet / Valley of Fear)",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1993.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL1518223W"
+  },
+  {
+    "id": "the_return_of_sherlock_holmes",
+    "title": "The Return of Sherlock Holmes",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1903.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL262477W"
+  },
+  {
+    "id": "his_last_bow_[8_stories]",
+    "title": "His Last Bow [8 stories]",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1917.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL262452W"
+  },
+  {
+    "id": "the_case-book_of_sherlock_holmes",
+    "title": "The Case-Book of Sherlock Holmes",
+    "type": "imported",
+    "keywords": [],
+    "summary": "First published in 1927.",
+    "source": "Open Library",
+    "source_url": "https://openlibrary.org/works/OL262426W"
   }
 ]
