@@ -8,6 +8,12 @@ def test_split_words():
     assert words == ["змея", "свист", "ночью"]
 
 
+def test_split_words_removes_stop_words():
+    words = split_words("там была история про змею")
+
+    assert words == ["змею"]
+
+
 def test_find_match_by_keyword():
     cases = load_cases()
 
@@ -27,11 +33,12 @@ def test_find_match_for_baskervilles():
     assert len(matches) > 0
     assert matches[0]["title"] == "Собака Баскервилей"
 
-def test_match_has_confidence():
+
+def test_match_has_similarity():
     cases = load_cases()
 
     matches = find_matches("змея свист ночью", cases)
 
     assert len(matches) > 0
-    assert "confidence" in matches[0]
-    assert matches[0]["confidence"] == 100
+    assert "similarity" in matches[0]
+    assert matches[0]["similarity"] == 100

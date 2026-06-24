@@ -1,12 +1,28 @@
 import re
 
 
+STOP_WORDS = {
+    "там", "тут", "где", "это", "этот", "эта", "эти",
+    "был", "была", "было", "были", "будет",
+    "и", "а", "но", "или",
+    "в", "во", "на", "с", "со", "по", "про", "из", "за", "у", "к", "о", "об",
+    "дело", "рассказ", "история", "книга", "повесть",
+    "какой", "какая", "какое", "который", "которая", "которые",
+}
+
+
 def normalize_text(text):
-    return text.lower()
+    return text.lower().replace("ё", "е")
 
 
 def split_words(text):
-    return re.findall(r"[а-яёa-z0-9]+", normalize_text(text))
+    words = re.findall(r"[а-яеa-z0-9]+", normalize_text(text))
+
+    return [
+        word
+        for word in words
+        if word not in STOP_WORDS
+    ]
 
 
 def get_case_words(case):
@@ -20,7 +36,7 @@ def get_case_words(case):
     return words
 
 
-def calculate_confidence(score, best_score):
+def calculate_similarity(score, best_score):
     if best_score == 0:
         return 0
 
@@ -54,6 +70,6 @@ def find_matches(query, cases, limit=3):
     best_score = scored_results[0]["score"]
 
     for result in scored_results:
-        result["confidence"] = calculate_confidence(result["score"], best_score)
+        result["similarity"] = calculate_similarity(result["score"], best_score)
 
     return scored_results[:limit]
