@@ -1,0 +1,28 @@
+from app.cases import load_cases
+from app.matcher import find_matches, split_words
+
+
+def test_split_words():
+    words = split_words("Змея, свист ночью!")
+
+    assert words == ["змея", "свист", "ночью"]
+
+
+def test_find_match_by_keyword():
+    cases = load_cases()
+
+    matches = find_matches("дело где была змея и свист ночью", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["title"] == "Пёстрая лента"
+    assert "змея" in matches[0]["matched_words"]
+    assert "свист" in matches[0]["matched_words"]
+
+
+def test_find_match_for_baskervilles():
+    cases = load_cases()
+
+    matches = find_matches("собака на болотах и проклятие семьи", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["title"] == "Собака Баскервилей"
