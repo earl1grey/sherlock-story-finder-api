@@ -2,6 +2,17 @@ from app.cases import load_cases
 from app.matcher import find_matches
 
 
+def print_matches(matches):
+    print("\nВозможные совпадения:")
+
+    for index, match in enumerate(matches, start=1):
+        clues = ", ".join(match["matched_words"])
+
+        print(f"{index}. {match['title']} — {match['confidence']}%")
+        print(f"   Улики: {clues}")
+        print(f"   {match['summary']}")
+
+
 def main():
     cases = load_cases()
 
@@ -14,12 +25,7 @@ def main():
         print("Совпадений не найдено.")
         return
 
-    print("\nВозможные совпадения:")
-
-    for index, match in enumerate(matches, start=1):
-        print(f"{index}. {match['title']} — score: {match['score']}")
-        print(f"   Улики: {', '.join(match['matched_words'])}")
-        print(f"   {match['summary']}")
+    print_matches(matches)
 
 
 if __name__ == "__main__":

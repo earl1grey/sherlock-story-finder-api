@@ -26,3 +26,12 @@ def test_find_match_for_baskervilles():
 
     assert len(matches) > 0
     assert matches[0]["title"] == "Собака Баскервилей"
+
+def test_match_has_confidence():
+    cases = load_cases()
+
+    matches = find_matches("змея свист ночью", cases)
+
+    assert len(matches) > 0
+    assert "confidence" in matches[0]
+    assert matches[0]["confidence"] == 100
