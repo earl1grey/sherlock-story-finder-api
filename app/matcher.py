@@ -42,6 +42,13 @@ def calculate_similarity(score, best_score):
 
     return round(score / best_score * 100)
 
+def build_explanation(matched_words):
+    if not matched_words:
+        return "Совпавших улик не найдено."
+
+    clues = ", ".join(matched_words)
+
+    return f"Совпали улики: {clues}."
 
 def find_matches(query, cases, limit=3):
     query_words = set(split_words(query))
@@ -59,6 +66,7 @@ def find_matches(query, cases, limit=3):
                     "score": score,
                     "matched_words": matched_words,
                     "summary": case["summary"],
+                    "explanation": build_explanation(matched_words),
                 }
             )
 

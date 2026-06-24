@@ -10,6 +10,7 @@ def print_matches(matches):
 
         print(f"{index}. {match['title']} — похожесть: {match['similarity']}%")
         print(f"   Улики: {clues}")
+        print(f"   Дедукция: {match['explanation']}")
         print(f"   {match['summary']}")
 
 

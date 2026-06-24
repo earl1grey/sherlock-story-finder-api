@@ -1,5 +1,5 @@
 from app.cases import load_cases
-from app.matcher import find_matches, split_words
+from app.matcher import build_explanation, find_matches, split_words
 
 
 def test_split_words():
@@ -42,3 +42,18 @@ def test_match_has_similarity():
     assert len(matches) > 0
     assert "similarity" in matches[0]
     assert matches[0]["similarity"] == 100
+
+def test_build_explanation():
+    explanation = build_explanation(["змея", "свист"])
+
+    assert explanation == "Совпали улики: змея, свист."
+
+
+def test_match_has_explanation():
+    cases = load_cases()
+
+    matches = find_matches("змея свист ночью", cases)
+
+    assert len(matches) > 0
+    assert "explanation" in matches[0]
+    assert matches[0]["explanation"].startswith("Совпали улики")
