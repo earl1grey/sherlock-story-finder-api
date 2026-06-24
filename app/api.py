@@ -20,6 +20,16 @@ def root():
     return {"message": "Sherlock Story Finder API is running"}
 
 
+@app.get("/cases")
+def get_cases():
+    cases = load_cases()
+
+    return {
+        "count": len(cases),
+        "cases": cases,
+    }
+
+
 @app.post("/match")
 def match_case(request: MatchRequest):
     cases = load_cases()
