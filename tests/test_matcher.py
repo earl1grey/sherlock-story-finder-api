@@ -131,3 +131,32 @@ def test_match_has_english_summary():
     )
     assert "summary_ru" not in matches[0]
     assert "summary_en" not in matches[0]
+
+def test_find_creepy_vibe_matches_expected_cases():
+    cases = load_cases()
+
+    matches = find_matches("creepy scary gothic", cases, limit=5)
+    titles = {match["title"] for match in matches}
+
+    assert "Собака Баскервилей" in titles
+    assert "Пёстрая лента" in titles
+
+
+def test_find_creepy_vibe_in_russian():
+    cases = load_cases()
+
+    matches = find_matches("жуткие страшные рассказы", cases, limit=5)
+    titles = {match["title"] for match in matches}
+
+    assert "Собака Баскервилей" in titles
+    assert "Пёстрая лента" in titles
+
+
+def test_match_result_has_vibes():
+    cases = load_cases()
+
+    matches = find_matches("creepy gothic moor", cases)
+
+    assert len(matches) > 0
+    assert "vibes" in matches[0]
+    assert "creepy" in matches[0]["vibes"]

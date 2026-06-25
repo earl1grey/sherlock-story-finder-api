@@ -52,6 +52,8 @@ def get_case_words(case):
         "clues_en",
         "characters",
         "characters_en",
+        "vibes",
+        "vibe_keywords",
     ]
 
     for field in searchable_fields:
@@ -110,6 +112,7 @@ def find_matches(query, cases, limit=3):
                     "display_title": get_display_title(case),
                     "score": score,
                     "matched_words": matched_words,
+                    "vibes": case.get("vibes", []),
                     "summary": summary,
                     "explanation": explanation,
                     "source": case.get("source", "local"),

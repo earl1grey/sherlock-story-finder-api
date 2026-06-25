@@ -44,7 +44,24 @@
       "Doctor Watson",
       "Jabez Wilson"
     ],
-    "summary_en": "A case about a strange organization for red-haired men that hides a plan to rob a bank."
+    "summary_en": "A case about a strange organization for red-haired men that hides a plan to rob a bank.",
+    "vibes": [
+      "clever",
+      "comic",
+      "heist"
+    ],
+    "vibe_keywords": [
+      "clever",
+      "funny",
+      "comic",
+      "heist",
+      "bank",
+      "умный",
+      "забавный",
+      "комичный",
+      "ограбление",
+      "банк"
+    ]
   },
   {
     "id": "speckled_band",
@@ -93,7 +110,28 @@
       "Helen Stoner",
       "Doctor Roylott"
     ],
-    "summary_en": "A case about a mysterious death, a whistle at night, and a hidden danger inside a room."
+    "summary_en": "A case about a mysterious death, a whistle at night, and a hidden danger inside a room.",
+    "vibes": [
+      "creepy",
+      "dangerous",
+      "mystery"
+    ],
+    "vibe_keywords": [
+      "creepy",
+      "scary",
+      "dangerous",
+      "snake",
+      "night",
+      "whistle",
+      "жуткий",
+      "жуткие",
+      "страшный",
+      "страшные",
+      "опасный",
+      "змея",
+      "ночь",
+      "свист"
+    ]
   },
   {
     "id": "hound_of_baskervilles",
@@ -141,7 +179,31 @@
       "Henry Baskerville",
       "Stapleton"
     ],
-    "summary_en": "A case about the Baskerville family curse and a mysterious hound on the moor."
+    "summary_en": "A case about the Baskerville family curse and a mysterious hound on the moor.",
+    "vibes": [
+      "creepy",
+      "gothic",
+      "dark",
+      "mystery"
+    ],
+    "vibe_keywords": [
+      "creepy",
+      "scary",
+      "dark",
+      "gothic",
+      "curse",
+      "moor",
+      "hound",
+      "жуткий",
+      "жуткие",
+      "страшный",
+      "страшные",
+      "мрачный",
+      "мрачные",
+      "готический",
+      "проклятие",
+      "болото"
+    ]
   },
   {
     "id": "study_in_scarlet",
@@ -187,7 +249,24 @@
       "Doctor Watson",
       "Jefferson Hope"
     ],
-    "summary_en": "The first Holmes and Watson case about a mysterious murder, revenge, and clues leading into the past."
+    "summary_en": "The first Holmes and Watson case about a mysterious murder, revenge, and clues leading into the past.",
+    "vibes": [
+      "origin",
+      "revenge",
+      "dark"
+    ],
+    "vibe_keywords": [
+      "origin",
+      "revenge",
+      "murder",
+      "dark",
+      "first case",
+      "начало",
+      "месть",
+      "убийство",
+      "мрачный",
+      "первое дело"
+    ]
   },
   {
     "id": "sign_of_four",
@@ -235,7 +314,24 @@
       "Mary Morstan",
       "Jonathan Small"
     ],
-    "summary_en": "A case about a missing father, Indian treasure, a secret pact, and the sign of four."
+    "summary_en": "A case about a missing father, Indian treasure, a secret pact, and the sign of four.",
+    "vibes": [
+      "adventure",
+      "treasure",
+      "chase"
+    ],
+    "vibe_keywords": [
+      "adventure",
+      "treasure",
+      "chase",
+      "india",
+      "boat",
+      "приключение",
+      "сокровище",
+      "погоня",
+      "индия",
+      "лодка"
+    ]
   },
   {
     "id": "scandal_in_bohemia",
@@ -283,7 +379,26 @@
       "Irene Adler",
       "King of Bohemia"
     ],
-    "summary_en": "A case about the King of Bohemia, a compromising photograph, and the woman who outsmarted Holmes."
+    "summary_en": "A case about the King of Bohemia, a compromising photograph, and the woman who outsmarted Holmes.",
+    "vibes": [
+      "clever",
+      "society",
+      "romantic"
+    ],
+    "vibe_keywords": [
+      "clever",
+      "society",
+      "romantic",
+      "irene",
+      "adler",
+      "king",
+      "умный",
+      "светский",
+      "романтика",
+      "ирен",
+      "адлер",
+      "король"
+    ]
   },
   {
     "id": "blue_carbuncle",
@@ -329,7 +444,24 @@
       "Doctor Watson",
       "Henry Baker"
     ],
-    "summary_en": "A Christmas case about a lost hat, a goose, and the precious blue carbuncle."
+    "summary_en": "A Christmas case about a lost hat, a goose, and the precious blue carbuncle.",
+    "vibes": [
+      "cozy",
+      "christmas",
+      "light"
+    ],
+    "vibe_keywords": [
+      "cozy",
+      "christmas",
+      "holiday",
+      "light",
+      "fun",
+      "уютный",
+      "рождество",
+      "праздник",
+      "легкий",
+      "забавный"
+    ]
   },
   {
     "id": "dancing_men",
@@ -375,7 +507,24 @@
       "Doctor Watson",
       "Hilton Cubitt"
     ],
-    "summary_en": "A case about a strange cipher made of dancing men and a secret from a woman's past."
+    "summary_en": "A case about a strange cipher made of dancing men and a secret from a woman's past.",
+    "vibes": [
+      "cipher",
+      "tragic",
+      "mysterious"
+    ],
+    "vibe_keywords": [
+      "cipher",
+      "code",
+      "secret",
+      "tragic",
+      "mysterious",
+      "шифр",
+      "код",
+      "тайна",
+      "трагичный",
+      "загадочный"
+    ]
   },
   {
     "id": "six_napoleons",
@@ -421,7 +570,26 @@
       "Doctor Watson",
       "Lestrade"
     ],
-    "summary_en": "A case about several broken busts of Napoleon and a hidden search for a precious jewel."
+    "summary_en": "A case about several broken busts of Napoleon and a hidden search for a precious jewel.",
+    "vibes": [
+      "puzzle",
+      "detective",
+      "jewel"
+    ],
+    "vibe_keywords": [
+      "puzzle",
+      "detective",
+      "jewel",
+      "statue",
+      "bust",
+      "pearl",
+      "головоломка",
+      "детектив",
+      "драгоценность",
+      "статуя",
+      "бюст",
+      "жемчужина"
+    ]
   },
   {
     "id": "final_problem",
@@ -467,7 +635,26 @@
       "Doctor Watson",
       "Professor Moriarty"
     ],
-    "summary_en": "A case about the confrontation between Holmes and Professor Moriarty at the Reichenbach Falls."
+    "summary_en": "A case about the confrontation between Holmes and Professor Moriarty at the Reichenbach Falls.",
+    "vibes": [
+      "dark",
+      "dramatic",
+      "rivalry"
+    ],
+    "vibe_keywords": [
+      "dark",
+      "dramatic",
+      "moriarty",
+      "waterfall",
+      "death",
+      "rivalry",
+      "мрачный",
+      "драматичный",
+      "мориарти",
+      "водопад",
+      "смерть",
+      "противостояние"
+    ]
   },
   {
     "id": "empty_house",
@@ -513,7 +700,24 @@
       "Doctor Watson",
       "Colonel Moran"
     ],
-    "summary_en": "A case about Holmes returning after Reichenbach and setting a trap for a dangerous marksman."
+    "summary_en": "A case about Holmes returning after Reichenbach and setting a trap for a dangerous marksman.",
+    "vibes": [
+      "return",
+      "revenge",
+      "sniper"
+    ],
+    "vibe_keywords": [
+      "return",
+      "revenge",
+      "sniper",
+      "moran",
+      "trap",
+      "возвращение",
+      "месть",
+      "снайпер",
+      "моран",
+      "ловушка"
+    ]
   },
   {
     "id": "copper_beeches",
@@ -559,6 +763,24 @@
       "Doctor Watson",
       "Violet Hunter"
     ],
-    "summary_en": "A case about a governess, strange working conditions, and a secret hidden inside a house."
+    "summary_en": "A case about a governess, strange working conditions, and a secret hidden inside a house.",
+    "vibes": [
+      "creepy",
+      "gothic",
+      "domestic mystery"
+    ],
+    "vibe_keywords": [
+      "creepy",
+      "gothic",
+      "estate",
+      "governess",
+      "prisoner",
+      "жуткий",
+      "жуткие",
+      "готический",
+      "усадьба",
+      "гувернантка",
+      "пленница"
+    ]
   }
 ]

@@ -7,6 +7,10 @@ def print_matches(matches):
 
     for index, match in enumerate(matches, start=1):
         clues = ", ".join(match["matched_words"]) or "none"
+        vibes = ", ".join(match.get("vibes", []))
+
+        if vibes:
+            print(f"   Vibes: {vibes}")
 
         print(
             f"{index}. {match['display_title']} — "
