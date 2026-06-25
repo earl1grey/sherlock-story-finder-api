@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
 from app.cases import get_case_by_id, load_cases
@@ -44,12 +44,16 @@ def get_case(case_id: str):
     return case
 
 @app.post("/match")
-def match_case(request: MatchRequest):
+def match_case(
+    request: MatchRequest,
+    limit: int = Query(default=3, ge=1, le=10),
+):
     cases = load_cases()
-    matches = find_matches(request.query, cases)
+    matches = find_matches(request.query, cases, limit=limit)
 
     return {
         "query": request.query,
+        "limit": limit,
         "matches": matches,
     }
 

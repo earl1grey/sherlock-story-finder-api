@@ -91,3 +91,24 @@ def test_get_case_by_unknown_id():
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Case not found"
+
+def test_match_case_with_limit():
+    response = client.post(
+        "/match?limit=1",
+        json={"query": "змея свист ночью собака болото"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["limit"] == 1
+    assert len(data["matches"]) == 1
+
+def test_match_case_with_invalid_limit():
+    response = client.post(
+        "/match?limit=0",
+        json={"query": "змея свист ночью"},
+    )
+
+    assert response.status_code == 422
