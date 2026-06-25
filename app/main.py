@@ -8,7 +8,7 @@ def print_matches(matches):
     for index, match in enumerate(matches, start=1):
         clues = ", ".join(match["matched_words"])
 
-        print(f"{index}. {match['title']} — похожесть: {match['similarity']}%")
+        print(f"{index}. {match['display_title']} — похожесть: {match['similarity']}%")
         print(f"   Улики: {clues}")
         print(f"   Дедукция: {match['explanation']}")
         print(f"   {match['summary']}")

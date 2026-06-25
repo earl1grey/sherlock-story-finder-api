@@ -1,4 +1,5 @@
 import re
+from app.cases import get_display_title
 
 
 STOP_WORDS = {
@@ -94,6 +95,7 @@ def find_matches(query, cases, limit=3):
                     "id": case["id"],
                     "title": case["title"],
                     "original_title": case.get("original_title"),
+                    "display_title": get_display_title(case),
                     "score": score,
                     "matched_words": matched_words,
                     "summary": case["summary"],

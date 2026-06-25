@@ -100,3 +100,11 @@ def test_find_match_by_original_english_title():
 
     assert len(matches) > 0
     assert matches[0]["title"] == "Союз рыжих"
+
+def test_match_has_display_title():
+    cases = load_cases()
+
+    matches = find_matches("snake whistle night", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["display_title"] == "Пёстрая лента (The Adventure of the Speckled Band)"

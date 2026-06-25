@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
-from app.cases import get_case_by_id, load_cases
+from app.cases import get_case_by_id, load_cases, with_display_title, with_display_titles
 from app.matcher import find_matches
 from scripts.import_openlibrary import add_case, build_case_from_work, fetch_work_by_title
 
@@ -31,7 +31,7 @@ def get_cases():
 
     return {
         "count": len(cases),
-        "cases": cases,
+        "cases": with_display_titles(cases),
     }
 
 @app.get("/cases/{case_id}")
@@ -41,7 +41,7 @@ def get_case(case_id: str):
     if case is None:
         raise HTTPException(status_code=404, detail="Case not found")
 
-    return case
+    return with_display_title(case)
 
 @app.post("/match")
 def match_case(

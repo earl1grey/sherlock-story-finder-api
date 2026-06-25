@@ -112,3 +112,22 @@ def test_match_case_with_invalid_limit():
     )
 
     assert response.status_code == 422
+
+def test_get_cases_has_display_title():
+    response = client.get("/cases")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert "display_title" in data["cases"][0]
+
+
+def test_get_case_by_id_has_display_title():
+    response = client.get("/cases/speckled_band")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["display_title"] == "Пёстрая лента (The Adventure of the Speckled Band)"
