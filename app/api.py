@@ -1,11 +1,13 @@
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
+from typing import Literal, Optional
 
 from app.cases import get_case_by_id, load_cases, with_display_title, with_display_titles
 from app.matcher import find_matches
 from app.external_sources import merge_cases, search_openlibrary_cases
 from scripts.import_openlibrary import add_case, build_case_from_work, fetch_work_by_title
 
+SourceMode = Literal["local", "external", "all"]
 
 app = FastAPI(
     title="Sherlock Story Finder API",
@@ -48,20 +50,30 @@ def get_case(case_id: str):
 def match_case(
     request: MatchRequest,
     limit: int = Query(default=3, ge=1, le=10),
-    include_external: bool = Query(default=False),
+    source: SourceMode = Query(default="local"),
+    include_external: Optional[bool] = Query(default=None, deprecated=True),
     use_cache: bool = Query(default=True),
 ):
     local_cases = load_cases()
     external_cases = []
 
-    cases = local_cases
+    # Backward compatibility:
+    # old /match?include_external=true works like source=all
+    if include_external is True and source == "local":
+        source = "all"
 
-    if include_external:
+    if source in ["external", "all"]:
         external_cases = search_openlibrary_cases(
             request.query,
             limit=10,
             use_cache=use_cache,
         )
+
+    if source == "local":
+        cases = local_cases
+    elif source == "external":
+        cases = external_cases
+    else:
         cases = merge_cases(local_cases, external_cases)
 
     matches = find_matches(request.query, cases, limit=limit)
@@ -69,7 +81,8 @@ def match_case(
     return {
         "query": request.query,
         "limit": limit,
-        "include_external": include_external,
+        "source": source,
+        "include_external": source in ["external", "all"],
         "use_cache": use_cache,
         "local_count": len(local_cases),
         "external_count": len(external_cases),
