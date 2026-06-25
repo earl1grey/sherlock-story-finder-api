@@ -4,119 +4,561 @@
     "title": "Союз рыжих",
     "original_title": "The Red-Headed League",
     "type": "story",
-    "keywords": ["рыжий", "союз", "банк", "вакансия", "копирование", "подвал"],
-    "clues": ["странная работа", "рыжие волосы", "переписывание энциклопедии", "туннель к банку"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Джабез Уилсон"],
-    "summary": "Дело о странной организации для рыжеволосых мужчин, за которой скрывался план ограбления банка."
+    "keywords": [
+      "рыжий",
+      "союз",
+      "банк",
+      "вакансия",
+      "копирование",
+      "подвал"
+    ],
+    "clues": [
+      "странная работа",
+      "рыжие волосы",
+      "переписывание энциклопедии",
+      "туннель к банку"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Джабез Уилсон"
+    ],
+    "summary": "Дело о странной организации для рыжеволосых мужчин, за которой скрывался план ограбления банка.",
+    "keywords_en": [
+      "red-headed",
+      "league",
+      "bank",
+      "job",
+      "copying",
+      "cellar",
+      "tunnel"
+    ],
+    "clues_en": [
+      "strange job",
+      "red hair",
+      "copying encyclopedia",
+      "tunnel to the bank"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Jabez Wilson"
+    ],
+    "summary_en": "A case about a strange organization for red-haired men that hides a plan to rob a bank."
   },
   {
     "id": "speckled_band",
     "title": "Пёстрая лента",
     "original_title": "The Adventure of the Speckled Band",
     "type": "story",
-    "keywords": ["змея", "свист", "ночь", "ночью", "отчим", "комната", "сейф"],
-    "clues": ["ночной свист", "пёстрая лента", "загадочная смерть", "опасность в комнате"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Хелен Стоунер", "доктор Ройлотт"],
-    "summary": "Дело о загадочной смерти девушки, ночном свисте и опасности, скрытой в комнате."
+    "keywords": [
+      "змея",
+      "свист",
+      "ночь",
+      "ночью",
+      "отчим",
+      "комната",
+      "сейф"
+    ],
+    "clues": [
+      "ночной свист",
+      "пёстрая лента",
+      "загадочная смерть",
+      "опасность в комнате"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Хелен Стоунер",
+      "доктор Ройлотт"
+    ],
+    "summary": "Дело о загадочной смерти девушки, ночном свисте и опасности, скрытой в комнате.",
+    "keywords_en": [
+      "snake",
+      "whistle",
+      "night",
+      "stepfather",
+      "room",
+      "safe"
+    ],
+    "clues_en": [
+      "night whistle",
+      "speckled band",
+      "mysterious death",
+      "danger in the room"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Helen Stoner",
+      "Doctor Roylott"
+    ],
+    "summary_en": "A case about a mysterious death, a whistle at night, and a hidden danger inside a room."
   },
   {
     "id": "hound_of_baskervilles",
     "title": "Собака Баскервилей",
     "original_title": "The Hound of the Baskervilles",
     "type": "novel",
-    "keywords": ["собака", "болото", "болотах", "Баскервиль", "наследство", "проклятие"],
-    "clues": ["светящаяся собака", "семейное проклятие", "следы на болоте", "страх наследника"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Генри Баскервиль", "Стэплтон"],
-    "summary": "Дело о семейном проклятии Баскервилей и таинственной собаке на болотах."
+    "keywords": [
+      "собака",
+      "болото",
+      "болотах",
+      "Баскервиль",
+      "наследство",
+      "проклятие"
+    ],
+    "clues": [
+      "светящаяся собака",
+      "семейное проклятие",
+      "следы на болоте",
+      "страх наследника"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Генри Баскервиль",
+      "Стэплтон"
+    ],
+    "summary": "Дело о семейном проклятии Баскервилей и таинственной собаке на болотах.",
+    "keywords_en": [
+      "hound",
+      "dog",
+      "moor",
+      "Baskerville",
+      "inheritance",
+      "curse"
+    ],
+    "clues_en": [
+      "glowing hound",
+      "family curse",
+      "tracks on the moor",
+      "fear of the heir"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Henry Baskerville",
+      "Stapleton"
+    ],
+    "summary_en": "A case about the Baskerville family curse and a mysterious hound on the moor."
   },
   {
     "id": "study_in_scarlet",
     "title": "Этюд в багровых тонах",
     "original_title": "A Study in Scarlet",
     "type": "novel",
-    "keywords": ["месть", "убийство", "кольцо", "надпись", "Америка", "мормоны"],
-    "clues": ["слово RACHE", "обручальное кольцо", "пилюли", "прошлое в Америке"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Джефферсон Хоуп"],
-    "summary": "Первое дело Холмса и Ватсона о загадочном убийстве, мести и следах, ведущих в прошлое."
+    "keywords": [
+      "месть",
+      "убийство",
+      "кольцо",
+      "надпись",
+      "Америка",
+      "мормоны"
+    ],
+    "clues": [
+      "слово RACHE",
+      "обручальное кольцо",
+      "пилюли",
+      "прошлое в Америке"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Джефферсон Хоуп"
+    ],
+    "summary": "Первое дело Холмса и Ватсона о загадочном убийстве, мести и следах, ведущих в прошлое.",
+    "keywords_en": [
+      "revenge",
+      "murder",
+      "ring",
+      "writing",
+      "America",
+      "Mormons"
+    ],
+    "clues_en": [
+      "the word RACHE",
+      "wedding ring",
+      "pills",
+      "past in America"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Jefferson Hope"
+    ],
+    "summary_en": "The first Holmes and Watson case about a mysterious murder, revenge, and clues leading into the past."
   },
   {
     "id": "sign_of_four",
     "title": "Знак четырёх",
     "original_title": "The Sign of the Four",
     "type": "novel",
-    "keywords": ["сокровище", "Индия", "четверо", "жемчуг", "лодка", "погоня"],
-    "clues": ["карта сокровищ", "таинственные жемчужины", "погоня по Темзе", "индийское прошлое"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Мэри Морстен", "Джонатан Смолл"],
-    "summary": "Дело о пропавшем отце, индийском сокровище, тайном договоре и знаке четырёх."
+    "keywords": [
+      "сокровище",
+      "Индия",
+      "четверо",
+      "жемчуг",
+      "лодка",
+      "погоня"
+    ],
+    "clues": [
+      "карта сокровищ",
+      "таинственные жемчужины",
+      "погоня по Темзе",
+      "индийское прошлое"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Мэри Морстен",
+      "Джонатан Смолл"
+    ],
+    "summary": "Дело о пропавшем отце, индийском сокровище, тайном договоре и знаке четырёх.",
+    "keywords_en": [
+      "treasure",
+      "India",
+      "four",
+      "pearls",
+      "boat",
+      "chase"
+    ],
+    "clues_en": [
+      "treasure map",
+      "mysterious pearls",
+      "chase on the Thames",
+      "Indian past"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Mary Morstan",
+      "Jonathan Small"
+    ],
+    "summary_en": "A case about a missing father, Indian treasure, a secret pact, and the sign of four."
   },
   {
     "id": "scandal_in_bohemia",
     "title": "Скандал в Богемии",
     "original_title": "A Scandal in Bohemia",
     "type": "story",
-    "keywords": ["фотография", "король", "Богемия", "Ирен", "Адлер", "шантаж"],
-    "clues": ["компрометирующая фотография", "переодевание", "пожарная тревога", "Ирен Адлер"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Ирен Адлер", "король Богемии"],
-    "summary": "Дело о короле Богемии, компрометирующей фотографии и женщине, сумевшей переиграть Холмса."
+    "keywords": [
+      "фотография",
+      "король",
+      "Богемия",
+      "Ирен",
+      "Адлер",
+      "шантаж"
+    ],
+    "clues": [
+      "компрометирующая фотография",
+      "переодевание",
+      "пожарная тревога",
+      "Ирен Адлер"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Ирен Адлер",
+      "король Богемии"
+    ],
+    "summary": "Дело о короле Богемии, компрометирующей фотографии и женщине, сумевшей переиграть Холмса.",
+    "keywords_en": [
+      "photograph",
+      "king",
+      "Bohemia",
+      "Irene",
+      "Adler",
+      "blackmail"
+    ],
+    "clues_en": [
+      "compromising photograph",
+      "disguise",
+      "fire alarm",
+      "Irene Adler"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Irene Adler",
+      "King of Bohemia"
+    ],
+    "summary_en": "A case about the King of Bohemia, a compromising photograph, and the woman who outsmarted Holmes."
   },
   {
     "id": "blue_carbuncle",
     "title": "Голубой карбункул",
     "original_title": "The Adventure of the Blue Carbuncle",
     "type": "story",
-    "keywords": ["гусь", "камень", "карбункул", "рождество", "шляпа", "драгоценность"],
-    "clues": ["потерянная шляпа", "рождественский гусь", "драгоценный камень", "голубой карбункул"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Генри Бейкер"],
-    "summary": "Рождественское дело о потерянной шляпе, гусе и драгоценном голубом карбункуле."
+    "keywords": [
+      "гусь",
+      "камень",
+      "карбункул",
+      "рождество",
+      "шляпа",
+      "драгоценность"
+    ],
+    "clues": [
+      "потерянная шляпа",
+      "рождественский гусь",
+      "драгоценный камень",
+      "голубой карбункул"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Генри Бейкер"
+    ],
+    "summary": "Рождественское дело о потерянной шляпе, гусе и драгоценном голубом карбункуле.",
+    "keywords_en": [
+      "goose",
+      "stone",
+      "carbuncle",
+      "Christmas",
+      "hat",
+      "jewel"
+    ],
+    "clues_en": [
+      "lost hat",
+      "Christmas goose",
+      "precious stone",
+      "blue carbuncle"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Henry Baker"
+    ],
+    "summary_en": "A Christmas case about a lost hat, a goose, and the precious blue carbuncle."
   },
   {
     "id": "dancing_men",
     "title": "Пляшущие человечки",
     "original_title": "The Adventure of the Dancing Men",
     "type": "story",
-    "keywords": ["шифр", "человечки", "рисунки", "код", "письмо", "тайна"],
-    "clues": ["загадочные рисунки", "пляшущие человечки", "шифрованные послания", "угроза из прошлого"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Хилтон Кьюбит"],
-    "summary": "Дело о загадочном шифре из пляшущих человечков и тайне, связанной с прошлым женщины."
+    "keywords": [
+      "шифр",
+      "человечки",
+      "рисунки",
+      "код",
+      "письмо",
+      "тайна"
+    ],
+    "clues": [
+      "загадочные рисунки",
+      "пляшущие человечки",
+      "шифрованные послания",
+      "угроза из прошлого"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Хилтон Кьюбит"
+    ],
+    "summary": "Дело о загадочном шифре из пляшущих человечков и тайне, связанной с прошлым женщины.",
+    "keywords_en": [
+      "cipher",
+      "dancing men",
+      "drawings",
+      "code",
+      "letter",
+      "secret"
+    ],
+    "clues_en": [
+      "strange drawings",
+      "dancing men",
+      "coded messages",
+      "threat from the past"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Hilton Cubitt"
+    ],
+    "summary_en": "A case about a strange cipher made of dancing men and a secret from a woman's past."
   },
   {
     "id": "six_napoleons",
     "title": "Шесть Наполеонов",
     "original_title": "The Adventure of the Six Napoleons",
     "type": "story",
-    "keywords": ["Наполеон", "бюст", "статуя", "жемчужина", "разбитый", "кража"],
-    "clues": ["разбитые бюсты", "одинаковые статуи", "чёрная жемчужина", "странные нападения"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Лестрейд"],
-    "summary": "Дело о серии странных разрушений бюстов Наполеона, за которыми скрывалась охота за драгоценностью."
+    "keywords": [
+      "Наполеон",
+      "бюст",
+      "статуя",
+      "жемчужина",
+      "разбитый",
+      "кража"
+    ],
+    "clues": [
+      "разбитые бюсты",
+      "одинаковые статуи",
+      "чёрная жемчужина",
+      "странные нападения"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Лестрейд"
+    ],
+    "summary": "Дело о серии странных разрушений бюстов Наполеона, за которыми скрывалась охота за драгоценностью.",
+    "keywords_en": [
+      "Napoleon",
+      "bust",
+      "statue",
+      "pearl",
+      "broken",
+      "theft"
+    ],
+    "clues_en": [
+      "broken busts",
+      "identical statues",
+      "black pearl",
+      "strange attacks"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Lestrade"
+    ],
+    "summary_en": "A case about several broken busts of Napoleon and a hidden search for a precious jewel."
   },
   {
     "id": "final_problem",
     "title": "Последнее дело Холмса",
     "original_title": "The Final Problem",
     "type": "story",
-    "keywords": ["Мориарти", "водопад", "Рейхенбах", "профессор", "смерть", "борьба"],
-    "clues": ["профессор Мориарти", "Рейхенбахский водопад", "последняя схватка", "записка Холмса"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "профессор Мориарти"],
-    "summary": "Дело о противостоянии Холмса и профессора Мориарти, завершившееся схваткой у Рейхенбахского водопада."
+    "keywords": [
+      "Мориарти",
+      "водопад",
+      "Рейхенбах",
+      "профессор",
+      "смерть",
+      "борьба"
+    ],
+    "clues": [
+      "профессор Мориарти",
+      "Рейхенбахский водопад",
+      "последняя схватка",
+      "записка Холмса"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "профессор Мориарти"
+    ],
+    "summary": "Дело о противостоянии Холмса и профессора Мориарти, завершившееся схваткой у Рейхенбахского водопада.",
+    "keywords_en": [
+      "Moriarty",
+      "waterfall",
+      "Reichenbach",
+      "professor",
+      "death",
+      "struggle"
+    ],
+    "clues_en": [
+      "Professor Moriarty",
+      "Reichenbach Falls",
+      "final confrontation",
+      "Holmes's note"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Professor Moriarty"
+    ],
+    "summary_en": "A case about the confrontation between Holmes and Professor Moriarty at the Reichenbach Falls."
   },
   {
     "id": "empty_house",
     "title": "Пустой дом",
     "original_title": "The Adventure of the Empty House",
     "type": "story",
-    "keywords": ["возвращение", "Холмс", "пустой дом", "снайпер", "манекен", "Моран"],
-    "clues": ["возвращение Холмса", "восковой бюст", "выстрел из пустого дома", "полковник Моран"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "полковник Моран"],
-    "summary": "Дело о возвращении Холмса после Рейхенбаха и ловушке для опасного стрелка."
+    "keywords": [
+      "возвращение",
+      "Холмс",
+      "пустой дом",
+      "снайпер",
+      "манекен",
+      "Моран"
+    ],
+    "clues": [
+      "возвращение Холмса",
+      "восковой бюст",
+      "выстрел из пустого дома",
+      "полковник Моран"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "полковник Моран"
+    ],
+    "summary": "Дело о возвращении Холмса после Рейхенбаха и ловушке для опасного стрелка.",
+    "keywords_en": [
+      "return",
+      "Holmes",
+      "empty house",
+      "sniper",
+      "dummy",
+      "Moran"
+    ],
+    "clues_en": [
+      "Holmes returns",
+      "wax bust",
+      "shot from the empty house",
+      "Colonel Moran"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Colonel Moran"
+    ],
+    "summary_en": "A case about Holmes returning after Reichenbach and setting a trap for a dangerous marksman."
   },
   {
     "id": "copper_beeches",
     "title": "Медные буки",
     "original_title": "The Adventure of the Copper Beeches",
     "type": "story",
-    "keywords": ["гувернантка", "волосы", "усадьба", "буки", "пленница", "окно"],
-    "clues": ["странная работа гувернантки", "коротко остриженные волосы", "запретная комната", "пленница в доме"],
-    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Вайолет Хантер"],
-    "summary": "Дело о гувернантке, странных условиях работы в усадьбе и тайне, спрятанной в доме."
+    "keywords": [
+      "гувернантка",
+      "волосы",
+      "усадьба",
+      "буки",
+      "пленница",
+      "окно"
+    ],
+    "clues": [
+      "странная работа гувернантки",
+      "коротко остриженные волосы",
+      "запретная комната",
+      "пленница в доме"
+    ],
+    "characters": [
+      "Шерлок Холмс",
+      "Доктор Ватсон",
+      "Вайолет Хантер"
+    ],
+    "summary": "Дело о гувернантке, странных условиях работы в усадьбе и тайне, спрятанной в доме.",
+    "keywords_en": [
+      "governess",
+      "hair",
+      "estate",
+      "beeches",
+      "prisoner",
+      "window"
+    ],
+    "clues_en": [
+      "strange governess job",
+      "short cut hair",
+      "forbidden room",
+      "prisoner in the house"
+    ],
+    "characters_en": [
+      "Sherlock Holmes",
+      "Doctor Watson",
+      "Violet Hunter"
+    ],
+    "summary_en": "A case about a governess, strange working conditions, and a secret hidden inside a house."
   }
 ]

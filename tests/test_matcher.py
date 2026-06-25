@@ -57,3 +57,46 @@ def test_match_has_explanation():
     assert len(matches) > 0
     assert "explanation" in matches[0]
     assert matches[0]["explanation"].startswith("Совпали улики")
+
+def test_find_match_by_clue_field():
+    cases = load_cases()
+
+    matches = find_matches("шифр пляшущие человечки", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["title"] == "Пляшущие человечки"
+
+
+def test_find_match_by_character_field():
+    cases = load_cases()
+
+    matches = find_matches("дело где был Мориарти и водопад", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["title"] == "Последнее дело Холмса"
+
+def test_find_match_in_english():
+    cases = load_cases()
+
+    matches = find_matches("there was a snake and a whistle at night", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["title"] == "Пёстрая лента"
+
+
+def test_find_baskervilles_in_english():
+    cases = load_cases()
+
+    matches = find_matches("hound on the moor and family curse", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["title"] == "Собака Баскервилей"
+
+
+def test_find_match_by_original_english_title():
+    cases = load_cases()
+
+    matches = find_matches("The Red-Headed League", cases)
+
+    assert len(matches) > 0
+    assert matches[0]["title"] == "Союз рыжих"

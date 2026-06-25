@@ -2,12 +2,20 @@ import re
 
 
 STOP_WORDS = {
+    # Russian
     "там", "тут", "где", "это", "этот", "эта", "эти",
     "был", "была", "было", "были", "будет",
     "и", "а", "но", "или",
     "в", "во", "на", "с", "со", "по", "про", "из", "за", "у", "к", "о", "об",
     "дело", "рассказ", "история", "книга", "повесть",
     "какой", "какая", "какое", "который", "которая", "которые",
+
+    # English
+    "the", "a", "an", "and", "or", "but",
+    "in", "on", "at", "to", "from", "of", "with", "by", "for", "about",
+    "there", "was", "were", "is", "are", "be", "been",
+    "this", "that", "these", "those",
+    "case", "story", "book", "novel", "where",
 }
 
 
@@ -33,12 +41,16 @@ def get_case_words(case):
         "title",
         "original_title",
         "summary",
+        "summary_en",
     ]
 
     searchable_lists = [
         "keywords",
+        "keywords_en",
         "clues",
+        "clues_en",
         "characters",
+        "characters_en",
     ]
 
     for field in searchable_fields:
@@ -52,7 +64,6 @@ def get_case_words(case):
             words.update(split_words(item))
 
     return words
-
 
 def calculate_similarity(score, best_score):
     if best_score == 0:
@@ -80,7 +91,9 @@ def find_matches(query, cases, limit=3):
         if score > 0:
             scored_results.append(
                 {
+                    "id": case["id"],
                     "title": case["title"],
+                    "original_title": case.get("original_title"),
                     "score": score,
                     "matched_words": matched_words,
                     "summary": case["summary"],
