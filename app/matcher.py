@@ -80,6 +80,15 @@ def build_explanation(matched_words):
 
     return f"Совпали улики: {clues}."
 
+
+def build_explanation_en(matched_words):
+    if not matched_words:
+        return "No matched clues found."
+
+    clues = ", ".join(matched_words)
+
+    return f"Matched clues: {clues}."
+
 def find_matches(query, cases, limit=3):
     query_words = set(split_words(query))
     scored_results = []
@@ -90,6 +99,9 @@ def find_matches(query, cases, limit=3):
         score = len(matched_words)
 
         if score > 0:
+            explanation_ru = build_explanation(matched_words)
+            explanation_en = build_explanation_en(matched_words)
+
             scored_results.append(
                 {
                     "id": case["id"],
@@ -98,8 +110,12 @@ def find_matches(query, cases, limit=3):
                     "display_title": get_display_title(case),
                     "score": score,
                     "matched_words": matched_words,
-                    "summary": case["summary"],
-                    "explanation": build_explanation(matched_words),
+                    "summary": case.get("summary"),
+                    "summary_ru": case.get("summary"),
+                    "summary_en": case.get("summary_en"),
+                    "explanation": explanation_ru,
+                    "explanation_ru": explanation_ru,
+                    "explanation_en": explanation_en,
                 }
             )
 

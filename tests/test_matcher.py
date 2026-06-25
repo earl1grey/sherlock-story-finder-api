@@ -1,5 +1,5 @@
 from app.cases import load_cases
-from app.matcher import build_explanation, find_matches, split_words
+from app.matcher import build_explanation, build_explanation_en, find_matches, split_words
 
 
 def test_split_words():
@@ -108,3 +108,31 @@ def test_match_has_display_title():
 
     assert len(matches) > 0
     assert matches[0]["display_title"] == "Пёстрая лента (The Adventure of the Speckled Band)"
+
+def test_build_explanation_en():
+    explanation = build_explanation_en(["snake", "whistle"])
+
+    assert explanation == "Matched clues: snake, whistle."
+
+
+def test_match_has_bilingual_explanations():
+    cases = load_cases()
+
+    matches = find_matches("snake whistle night", cases)
+
+    assert len(matches) > 0
+    assert "explanation_ru" in matches[0]
+    assert "explanation_en" in matches[0]
+    assert matches[0]["explanation_ru"].startswith("Совпали улики")
+    assert matches[0]["explanation_en"].startswith("Matched clues")
+
+def test_match_has_bilingual_summaries():
+    cases = load_cases()
+
+    matches = find_matches("snake whistle night", cases)
+
+    assert len(matches) > 0
+    assert "summary_ru" in matches[0]
+    assert "summary_en" in matches[0]
+    assert matches[0]["summary_ru"] == "Дело о загадочной смерти девушки, ночном свисте и опасности, скрытой в комнате."
+    assert matches[0]["summary_en"] == "A case about a mysterious death, a whistle at night, and a hidden danger inside a room."

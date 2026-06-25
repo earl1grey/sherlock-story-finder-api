@@ -3,15 +3,23 @@ from app.matcher import find_matches
 
 
 def print_matches(matches):
-    print("\nВозможные совпадения:")
+    print("\nВозможные совпадения / Possible matches:")
 
     for index, match in enumerate(matches, start=1):
         clues = ", ".join(match["matched_words"])
 
-        print(f"{index}. {match['display_title']} — похожесть: {match['similarity']}%")
-        print(f"   Улики: {clues}")
-        print(f"   Дедукция: {match['explanation']}")
-        print(f"   {match['summary']}")
+        print(
+            f"{index}. {match['display_title']} — "
+            f"похожесть / similarity: {match['similarity']}%"
+        )
+        print(f"   Улики / Clues: {clues}")
+        print(f"   Дедукция / Deduction: {match['explanation_ru']}")
+        print(f"   {match['explanation_en']}")
+        print("   Описание / Summary:")
+        print(f"   RU: {match['summary_ru']}")
+
+        if match.get("summary_en"):
+            print(f"   EN: {match['summary_en']}")
 
 
 def main():

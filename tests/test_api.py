@@ -131,3 +131,32 @@ def test_get_case_by_id_has_display_title():
     data = response.json()
 
     assert data["display_title"] == "Пёстрая лента (The Adventure of the Speckled Band)"
+
+def test_match_case_has_bilingual_explanations():
+    response = client.post(
+        "/match",
+        json={"query": "snake whistle night"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+    match = data["matches"][0]
+
+    assert "explanation_ru" in match
+    assert "explanation_en" in match
+    assert "similarity" in match
+
+def test_match_case_has_bilingual_summaries():
+    response = client.post(
+        "/match",
+        json={"query": "snake whistle night"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+    match = data["matches"][0]
+
+    assert "summary_ru" in match
+    assert "summary_en" in match
