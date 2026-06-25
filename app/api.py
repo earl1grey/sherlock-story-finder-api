@@ -49,6 +49,7 @@ def match_case(
     request: MatchRequest,
     limit: int = Query(default=3, ge=1, le=10),
     include_external: bool = Query(default=False),
+    use_cache: bool = Query(default=True),
 ):
     local_cases = load_cases()
     external_cases = []
@@ -59,6 +60,7 @@ def match_case(
         external_cases = search_openlibrary_cases(
             request.query,
             limit=10,
+            use_cache=use_cache,
         )
         cases = merge_cases(local_cases, external_cases)
 
@@ -68,6 +70,7 @@ def match_case(
         "query": request.query,
         "limit": limit,
         "include_external": include_external,
+        "use_cache": use_cache,
         "local_count": len(local_cases),
         "external_count": len(external_cases),
         "matches": matches,

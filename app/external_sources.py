@@ -1,14 +1,25 @@
 import requests
 
+from app.external_cache import get_cached_cases, set_cached_cases
 from scripts.import_openlibrary import build_case_from_work
 
 
 OPEN_LIBRARY_SEARCH_URL = "https://openlibrary.org/search.json"
 
 
-def search_openlibrary_cases(query, limit=10):
+def search_openlibrary_cases(query, limit=10, use_cache=True):
     if not query.strip():
         return []
+
+    if use_cache:
+        cached_cases = get_cached_cases(
+            source="openlibrary",
+            query=query,
+            limit=limit,
+        )
+
+        if cached_cases is not None:
+            return cached_cases
 
     try:
         response = requests.get(
@@ -39,6 +50,14 @@ def search_openlibrary_cases(query, limit=10):
         case["source_type"] = "external"
 
         cases.append(case)
+
+    if use_cache:
+        set_cached_cases(
+            source="openlibrary",
+            query=query,
+            limit=limit,
+            cases=cases,
+        )
 
     return cases
 

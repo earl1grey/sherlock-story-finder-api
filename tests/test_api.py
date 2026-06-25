@@ -162,7 +162,7 @@ def test_match_case_has_bilingual_summaries():
     assert "summary_en" in match
 
 def test_match_case_with_external_sources(monkeypatch):
-    def fake_search_openlibrary_cases(query, limit=10):
+    def fake_search_openlibrary_cases(query, limit=10, use_cache=True):
         return [
             {
                 "id": "openlibrary_gloria_scott",
