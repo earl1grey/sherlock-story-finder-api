@@ -1,18 +1,24 @@
 # Sherlock Story Finder API
 
-Sherlock Story Finder API is a small FastAPI project that helps identify Sherlock Holmes stories by a short plot description.
+A small FastAPI project that helps identify Sherlock Holmes stories by vague plot descriptions, clues, keywords, or mood.
 
-The user sends a vague description of a Sherlock Holmes case, and the API returns the most likely matching stories with matched clues and a similarity score.
+The project can search through a local curated dataset and optionally use Open Library as an external source.
 
 ## Features
 
-- Search Sherlock Holmes stories by plot description
-- Return top matching cases
-- Show matched clues
-- Show similarity score
-- List available cases
-- Import case metadata from Open Library by title
-- Store cases in a local JSON file
+- Match Sherlock Holmes stories by plot clues
+- Support for English and Russian queries
+- Clean English output for match results
+- Local curated dataset of Sherlock Holmes stories
+- Optional external search through Open Library
+- Cached external search results
+- Source modes: `local`, `external`, `all`
+- Vibe-based matching, for example `creepy`, `gothic`, `cozy`, `adventure`
+- Vibe filters through API and console mode
+- FastAPI REST API
+- Console interface
+- Docker Compose setup
+- Automated tests with pytest
 
 ## Tech Stack
 
@@ -21,6 +27,7 @@ The user sends a vague description of a Sherlock Holmes case, and the API return
 - Pydantic
 - Requests
 - pytest
+- Docker Compose
 - Open Library API
 
 ## Project Structure
@@ -28,182 +35,300 @@ The user sends a vague description of a Sherlock Holmes case, and the API return
 ```text
 sherlock_story_finder_ru/
 ├── app/
-│   ├── __init__.py
 │   ├── api.py
 │   ├── cases.py
+│   ├── external_cache.py
+│   ├── external_sources.py
 │   ├── main.py
-│   └── matcher.py
+│   ├── matcher.py
+│   └── vibes.py
 ├── data/
 │   ├── cases.json
 │   └── import_titles.txt
 ├── scripts/
-│   ├── __init__.py
+│   ├── enrich_english_cases.py
+│   ├── enrich_vibes.py
 │   └── import_openlibrary.py
 ├── tests/
-│   ├── test_api.py
-│   ├── test_cases.py
-│   ├── test_import_openlibrary.py
-│   └── test_matcher.py
-├── pytest.ini
+├── Dockerfile
+├── docker-compose.yml
 ├── requirements.txt
 └── README.md
 ```
 
 ## Installation
 
-Create a virtual environment:
-
 ```bash
 python -m venv .venv
-```
-
-Activate it on Windows:
-
-```bash
 .venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-## Run Console Version
+For Linux/macOS activation:
+
+```bash
+source .venv/bin/activate
+```
+
+## Run Console App
 
 ```bash
 python -m app.main
 ```
 
-Example input:
+Example:
 
 ```text
-там была змея и свист ночью
+Sherlock Story Finder
+Describe a Sherlock Holmes case: snake whistle night
+Optional vibe filter, for example creepy/cozy/adventure:
+
+Possible matches:
+1. Пёстрая лента (The Adventure of the Speckled Band) — similarity: 100%
+   Clues: night, snake, whistle
+   Vibes: creepy, dangerous, mystery
+   Explanation: Matched clues: night, snake, whistle.
+   Summary: A case about a mysterious death, a whistle at night, and a hidden danger inside a room.
 ```
 
-## Run API
+## Run API Locally
 
 ```bash
-uvicorn app.api:app --reload
+python -m uvicorn app.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Swagger documentation:
+Swagger UI:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
+## Run with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+API will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger UI:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+Run tests in Docker Compose:
+
+```bash
+docker compose --profile test run --rm tests
+```
+
+Note: Docker requires access to the base Python image used in the Dockerfile.
+
 ## API Endpoints
 
-### Health Check
+### Root
 
 ```http
 GET /
 ```
 
-Example response:
+Returns a simple status message.
 
-```json
-{
-  "message": "Sherlock Story Finder API is running"
-}
-```
-
-### List Cases
+### List cases
 
 ```http
 GET /cases
 ```
 
-Example response:
+Returns all local Sherlock Holmes case cards.
 
-```json
-{
-  "count": 3,
-  "cases": [
-    {
-      "id": "speckled_band",
-      "title": "Пёстрая лента",
-      "type": "story",
-      "keywords": ["змея", "свист", "ночь", "отчим", "комната"],
-      "summary": "Дело о загадочной смерти девушки, ночном свисте и опасности, скрытой в комнате."
-    }
-  ]
-}
+### Get case by id
+
+```http
+GET /cases/{case_id}
 ```
 
-### Match Case
+Example:
+
+```http
+GET /cases/hound_of_baskervilles
+```
+
+### List vibes
+
+```http
+GET /vibes
+```
+
+Returns all available vibe tags from the local dataset.
+
+### Match story
 
 ```http
 POST /match
 ```
 
-Example request:
+Request body:
 
 ```json
 {
-  "query": "там была змея и свист ночью"
+  "query": "snake whistle night"
 }
+```
+
+Optional query parameters:
+
+```text
+limit=3
+source=local | external | all
+vibe=creepy
+use_cache=true
+```
+
+Examples:
+
+```http
+POST /match?source=local
+POST /match?source=external
+POST /match?source=all
+POST /match?source=local&vibe=creepy
+POST /match?source=all&vibe=creepy&use_cache=true
 ```
 
 Example response:
 
 ```json
 {
-  "query": "там была змея и свист ночью",
+  "query": "snake whistle night",
+  "limit": 3,
+  "source": "local",
+  "vibe": null,
+  "include_external": false,
+  "use_cache": true,
+  "local_count": 12,
+  "external_count": 0,
   "matches": [
     {
+      "id": "speckled_band",
       "title": "Пёстрая лента",
+      "original_title": "The Adventure of the Speckled Band",
+      "display_title": "Пёстрая лента (The Adventure of the Speckled Band)",
       "score": 3,
-      "matched_words": ["змея", "ночью", "свист"],
-      "summary": "Дело о загадочной смерти девушки, ночном свисте и опасности, скрытой в комнате.",
-      "confidence": 100
+      "matched_words": ["night", "snake", "whistle"],
+      "vibes": ["creepy", "dangerous", "mystery"],
+      "summary": "A case about a mysterious death, a whistle at night, and a hidden danger inside a room.",
+      "explanation": "Matched clues: night, snake, whistle.",
+      "source": "local",
+      "source_type": "local",
+      "source_url": null,
+      "similarity": 100
     }
   ]
 }
 ```
 
-### Import From Open Library
+### Import from Open Library
 
 ```http
 POST /import/openlibrary
 ```
 
-Example request:
+Request body:
 
 ```json
 {
-  "title": "A Study in Scarlet"
+  "title": "The Hound of the Baskervilles"
 }
 ```
 
-Example response:
+This endpoint imports metadata from Open Library and stores it in the local JSON dataset.
 
-```json
-{
-  "imported": true,
-  "message": "Case imported successfully.",
-  "case": {
-    "id": "a_study_in_scarlet",
-    "title": "A Study in Scarlet",
-    "type": "imported",
-    "keywords": ["Sherlock Holmes", "Detective fiction"],
-    "summary": "First published in 1887. Subjects: Sherlock Holmes, Detective fiction.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL123W"
-  }
-}
-```
+## Source Modes
 
-## Bulk Import
-
-Add titles to:
+The `/match` endpoint supports three source modes:
 
 ```text
-data/import_titles.txt
+local    - search only in the local curated dataset
+external - search only in external Open Library results
+all      - search in both local and external sources
 ```
 
-Run:
+The old query parameter `include_external=true` is kept for backward compatibility and works like `source=all`.
+
+## Vibe Matching
+
+The project supports lightweight vibe-based matching.
+
+Examples:
+
+```text
+creepy
+gothic
+dark
+cozy
+christmas
+adventure
+tragic
+cipher
+puzzle
+```
+
+Russian vibe aliases are also supported, for example:
+
+```text
+жуткие -> creepy
+страшные -> creepy
+мрачные -> dark
+уютный -> cozy
+приключения -> adventure
+```
+
+Example:
+
+```http
+POST /match?vibe=creepy
+```
+
+Request body:
+
+```json
+{
+  "query": "scary gothic mystery"
+}
+```
+
+## Data Enrichment Scripts
+
+Add English metadata:
+
+```bash
+python -m scripts.enrich_english_cases
+```
+
+Add vibe metadata:
+
+```bash
+python -m scripts.enrich_vibes
+```
+
+Import one title from Open Library:
+
+```bash
+python -m scripts.import_openlibrary "The Hound of the Baskervilles"
+```
+
+Bulk import titles from file:
 
 ```bash
 python -m scripts.import_openlibrary --file data/import_titles.txt
@@ -211,143 +336,384 @@ python -m scripts.import_openlibrary --file data/import_titles.txt
 
 ## Tests
 
+Run tests locally:
+
 ```bash
 python -m pytest
 ```
 
-## Current Limitations
+Run tests through Docker Compose:
 
-- Matching is based on simple keyword overlap
-- The score is a similarity score, not a real probability
-- Open Library may not always return detailed plot descriptions
-- Network requests may fail or time out
+```bash
+docker compose --profile test run --rm tests
+```
 
-## Project Purpose
+## Cache
 
-The project demonstrates basic text matching, FastAPI endpoints, JSON data storage, API integration, and automated tests.
+External Open Library search results are cached in:
+
+```text
+data/external_cache.json
+```
+
+This file is generated at runtime and should not be committed to the repository.
+
+## Limitations
+
+This project uses simple keyword-based matching. It does not use machine learning, embeddings, semantic search, or full-text analysis.
+
+External search depends on Open Library availability and may be slower than local search. Cached results help reduce repeated external requests.
+
+The project is designed as a portfolio MVP, not as a production-grade search engine.
+
+## Purpose
+
+This project was built as a portfolio API project to demonstrate:
+
+- FastAPI application structure
+- JSON-based data storage
+- matching logic
+- external API integration
+- caching
+- Docker Compose usage
+- automated testing
+- clean API design
 
 ---
 
-# Sherlock Story Finder API на русском
+# Русская версия
 
-Sherlock Story Finder API - это небольшой проект на FastAPI, который помогает определить рассказ или повесть о Шерлоке Холмсе по краткому описанию сюжета.
+# Sherlock Story Finder API
 
-Пользователь отправляет примерное описание дела, а API возвращает наиболее подходящие варианты, найденные совпавшие улики и оценку похожести.
+Небольшой проект на FastAPI, который помогает определить произведение о Шерлоке Холмсе по примерному описанию сюжета, уликам, ключевым словам или атмосфере.
+
+Проект умеет искать по локальной вручную подготовленной базе и при необходимости подключать внешний источник Open Library.
 
 ## Возможности
 
-- Поиск произведений о Шерлоке Холмсе по описанию сюжета
-- Возврат наиболее похожих дел
-- Показ совпавших улик
-- Показ оценки похожести
-- Получение списка доступных дел
-- Импорт метаданных из Open Library по названию
-- Хранение дел в локальном JSON-файле
+- Поиск произведений о Шерлоке Холмсе по сюжетным уликам
+- Поддержка запросов на английском и русском языках
+- Чистый английский вывод результатов `/match`
+- Локальная база произведений о Шерлоке Холмсе
+- Внешний поиск через Open Library
+- Кэширование внешнего поиска
+- Режимы источников: `local`, `external`, `all`
+- Поиск по атмосфере, например `creepy`, `gothic`, `cozy`, `adventure`
+- Фильтрация по vibe через API и консольный режим
+- REST API на FastAPI
+- Консольный интерфейс
+- Docker Compose
+- Автоматические тесты на pytest
 
-## Стек технологий
+## Технологии
 
 - Python
 - FastAPI
 - Pydantic
 - Requests
 - pytest
+- Docker Compose
 - Open Library API
+
+## Структура проекта
+
+```text
+sherlock_story_finder_ru/
+├── app/
+│   ├── api.py
+│   ├── cases.py
+│   ├── external_cache.py
+│   ├── external_sources.py
+│   ├── main.py
+│   ├── matcher.py
+│   └── vibes.py
+├── data/
+│   ├── cases.json
+│   └── import_titles.txt
+├── scripts/
+│   ├── enrich_english_cases.py
+│   ├── enrich_vibes.py
+│   └── import_openlibrary.py
+├── tests/
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
 
 ## Установка
 
-Создайте виртуальное окружение:
-
 ```bash
 python -m venv .venv
-```
-
-Активируйте его на Windows:
-
-```bash
 .venv\Scripts\activate
-```
-
-Установите зависимости:
-
-```bash
 pip install -r requirements.txt
 ```
 
-## Запуск консольной версии
+Для Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+## Запуск консольного приложения
 
 ```bash
 python -m app.main
 ```
 
-Пример ввода:
+Пример:
 
 ```text
-там была змея и свист ночью
+Sherlock Story Finder
+Describe a Sherlock Holmes case: snake whistle night
+Optional vibe filter, for example creepy/cozy/adventure:
+
+Possible matches:
+1. Пёстрая лента (The Adventure of the Speckled Band) — similarity: 100%
+   Clues: night, snake, whistle
+   Vibes: creepy, dangerous, mystery
+   Explanation: Matched clues: night, snake, whistle.
+   Summary: A case about a mysterious death, a whistle at night, and a hidden danger inside a room.
 ```
 
-## Запуск API
+## Локальный запуск API
 
 ```bash
-uvicorn app.api:app --reload
+python -m uvicorn app.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Swagger-документация будет доступна по адресу:
+Swagger UI:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-## Основные endpoints
+## Запуск через Docker Compose
 
-### Проверка работы API
+```bash
+docker compose up --build
+```
+
+API будет доступно по адресу:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger UI:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+Остановка контейнеров:
+
+```bash
+docker compose down
+```
+
+Запуск тестов через Docker Compose:
+
+```bash
+docker compose --profile test run --rm tests
+```
+
+Примечание: для сборки Docker-образа нужен доступ к базовому Python-образу из Dockerfile.
+
+## API endpoints
+
+### Корневой endpoint
 
 ```http
 GET /
 ```
 
-### Получить список дел
+Возвращает простой статус API.
+
+### Список дел
 
 ```http
 GET /cases
 ```
 
-### Найти дело по описанию
+Возвращает все локальные карточки произведений.
+
+### Получить дело по id
+
+```http
+GET /cases/{case_id}
+```
+
+Пример:
+
+```http
+GET /cases/hound_of_baskervilles
+```
+
+### Список vibe-тегов
+
+```http
+GET /vibes
+```
+
+Возвращает все доступные vibe-теги из локальной базы.
+
+### Поиск произведения
 
 ```http
 POST /match
 ```
 
-Пример запроса:
+Тело запроса:
 
 ```json
 {
-  "query": "там была змея и свист ночью"
+  "query": "snake whistle night"
 }
 ```
 
-### Импортировать дело из Open Library
+Дополнительные query-параметры:
+
+```text
+limit=3
+source=local | external | all
+vibe=creepy
+use_cache=true
+```
+
+Примеры:
+
+```http
+POST /match?source=local
+POST /match?source=external
+POST /match?source=all
+POST /match?source=local&vibe=creepy
+POST /match?source=all&vibe=creepy&use_cache=true
+```
+
+Пример ответа:
+
+```json
+{
+  "query": "snake whistle night",
+  "limit": 3,
+  "source": "local",
+  "vibe": null,
+  "include_external": false,
+  "use_cache": true,
+  "local_count": 12,
+  "external_count": 0,
+  "matches": [
+    {
+      "id": "speckled_band",
+      "title": "Пёстрая лента",
+      "original_title": "The Adventure of the Speckled Band",
+      "display_title": "Пёстрая лента (The Adventure of the Speckled Band)",
+      "score": 3,
+      "matched_words": ["night", "snake", "whistle"],
+      "vibes": ["creepy", "dangerous", "mystery"],
+      "summary": "A case about a mysterious death, a whistle at night, and a hidden danger inside a room.",
+      "explanation": "Matched clues: night, snake, whistle.",
+      "source": "local",
+      "source_type": "local",
+      "source_url": null,
+      "similarity": 100
+    }
+  ]
+}
+```
+
+### Импорт из Open Library
 
 ```http
 POST /import/openlibrary
 ```
 
-Пример запроса:
+Тело запроса:
 
 ```json
 {
-  "title": "A Study in Scarlet"
+  "title": "The Hound of the Baskervilles"
 }
 ```
 
-## Массовый импорт
+Endpoint импортирует метаданные из Open Library и сохраняет их в локальную JSON-базу.
 
-Добавьте названия произведений в файл:
+## Режимы источников
+
+Endpoint `/match` поддерживает три режима источников:
 
 ```text
-data/import_titles.txt
+local    - поиск только по локальной базе
+external - поиск только по внешним результатам Open Library
+all      - поиск по локальной базе и внешним источникам
 ```
 
-Запустите импорт:
+Старый параметр `include_external=true` оставлен для совместимости и работает как `source=all`.
+
+## Поиск по атмосфере
+
+Проект поддерживает лёгкий поиск по атмосфере произведения.
+
+Примеры:
+
+```text
+creepy
+gothic
+dark
+cozy
+christmas
+adventure
+tragic
+cipher
+puzzle
+```
+
+Также поддерживаются русские alias-значения:
+
+```text
+жуткие -> creepy
+страшные -> creepy
+мрачные -> dark
+уютный -> cozy
+приключения -> adventure
+```
+
+Пример:
+
+```http
+POST /match?vibe=creepy
+```
+
+Тело запроса:
+
+```json
+{
+  "query": "scary gothic mystery"
+}
+```
+
+## Скрипты обогащения данных
+
+Добавить английские метаданные:
+
+```bash
+python -m scripts.enrich_english_cases
+```
+
+Добавить vibe-метаданные:
+
+```bash
+python -m scripts.enrich_vibes
+```
+
+Импортировать одно произведение из Open Library:
+
+```bash
+python -m scripts.import_openlibrary "The Hound of the Baskervilles"
+```
+
+Массовый импорт произведений из файла:
 
 ```bash
 python -m scripts.import_openlibrary --file data/import_titles.txt
@@ -355,17 +721,45 @@ python -m scripts.import_openlibrary --file data/import_titles.txt
 
 ## Тесты
 
+Запуск локально:
+
 ```bash
 python -m pytest
 ```
 
-## Текущие ограничения
+Запуск через Docker Compose:
 
-- Поиск основан на простом совпадении ключевых слов
-- Оценка является показателем похожести, а не настоящей вероятностью
-- Open Library не всегда возвращает подробное описание сюжета
-- Сетевые запросы могут завершаться ошибкой или таймаутом
+```bash
+docker compose --profile test run --rm tests
+```
 
-## Назначение проекта
+## Кэш
 
-Проект показывает работу с простым текстовым поиском, FastAPI endpoints, JSON-хранилищем, внешним API и автоматическими тестами.
+Результаты внешнего поиска через Open Library кэшируются в файле:
+
+```text
+data/external_cache.json
+```
+
+Этот файл создаётся во время работы приложения и не должен попадать в репозиторий.
+
+## Ограничения
+
+Проект использует простой keyword-based matching. Он не использует машинное обучение, embeddings, semantic search или анализ полных текстов произведений.
+
+Внешний поиск зависит от доступности Open Library и может работать медленнее локального поиска. Кэширование помогает не повторять одинаковые внешние запросы.
+
+Проект сделан как portfolio MVP, а не как production-grade поисковая система.
+
+## Цель проекта
+
+Проект создан как портфолио API-проект, чтобы показать:
+
+- структуру FastAPI-приложения
+- хранение данных в JSON
+- логику сопоставления
+- интеграцию с внешним API
+- кэширование
+- использование Docker Compose
+- автоматические тесты
+- аккуратный дизайн API
