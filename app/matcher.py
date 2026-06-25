@@ -28,10 +28,28 @@ def split_words(text):
 def get_case_words(case):
     words = set()
 
-    for keyword in case["keywords"]:
-        words.update(split_words(keyword))
+    searchable_fields = [
+        "id",
+        "title",
+        "original_title",
+        "summary",
+    ]
 
-    words.update(split_words(case["summary"]))
+    searchable_lists = [
+        "keywords",
+        "clues",
+        "characters",
+    ]
+
+    for field in searchable_fields:
+        value = case.get(field)
+
+        if value:
+            words.update(split_words(value))
+
+    for field in searchable_lists:
+        for item in case.get(field, []):
+            words.update(split_words(item))
 
     return words
 

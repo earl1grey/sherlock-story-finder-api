@@ -2,121 +2,121 @@
   {
     "id": "red_headed_league",
     "title": "Союз рыжих",
+    "original_title": "The Red-Headed League",
     "type": "story",
-    "keywords": [
-      "рыжий",
-      "союз",
-      "банк",
-      "вакансия",
-      "копирование"
-    ],
+    "keywords": ["рыжий", "союз", "банк", "вакансия", "копирование", "подвал"],
+    "clues": ["странная работа", "рыжие волосы", "переписывание энциклопедии", "туннель к банку"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Джабез Уилсон"],
     "summary": "Дело о странной организации для рыжеволосых мужчин, за которой скрывался план ограбления банка."
   },
   {
     "id": "speckled_band",
     "title": "Пёстрая лента",
+    "original_title": "The Adventure of the Speckled Band",
     "type": "story",
-    "keywords": [
-      "змея",
-      "свист",
-      "ночь",
-      "отчим",
-      "комната"
-    ],
+    "keywords": ["змея", "свист", "ночь", "ночью", "отчим", "комната", "сейф"],
+    "clues": ["ночной свист", "пёстрая лента", "загадочная смерть", "опасность в комнате"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Хелен Стоунер", "доктор Ройлотт"],
     "summary": "Дело о загадочной смерти девушки, ночном свисте и опасности, скрытой в комнате."
   },
   {
     "id": "hound_of_baskervilles",
     "title": "Собака Баскервилей",
+    "original_title": "The Hound of the Baskervilles",
     "type": "novel",
-    "keywords": [
-      "собака",
-      "болото",
-      "Баскервиль",
-      "наследство",
-      "проклятие"
-    ],
+    "keywords": ["собака", "болото", "болотах", "Баскервиль", "наследство", "проклятие"],
+    "clues": ["светящаяся собака", "семейное проклятие", "следы на болоте", "страх наследника"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Генри Баскервиль", "Стэплтон"],
     "summary": "Дело о семейном проклятии Баскервилей и таинственной собаке на болотах."
   },
   {
-    "id": "a_study_in_scarlet",
-    "title": "A Study in Scarlet",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1887.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262496W"
+    "id": "study_in_scarlet",
+    "title": "Этюд в багровых тонах",
+    "original_title": "A Study in Scarlet",
+    "type": "novel",
+    "keywords": ["месть", "убийство", "кольцо", "надпись", "Америка", "мормоны"],
+    "clues": ["слово RACHE", "обручальное кольцо", "пилюли", "прошлое в Америке"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Джефферсон Хоуп"],
+    "summary": "Первое дело Холмса и Ватсона о загадочном убийстве, мести и следах, ведущих в прошлое."
   },
   {
-    "id": "the_sign_of_four",
-    "title": "The Sign of Four",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1889.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262438W"
+    "id": "sign_of_four",
+    "title": "Знак четырёх",
+    "original_title": "The Sign of the Four",
+    "type": "novel",
+    "keywords": ["сокровище", "Индия", "четверо", "жемчуг", "лодка", "погоня"],
+    "clues": ["карта сокровищ", "таинственные жемчужины", "погоня по Темзе", "индийское прошлое"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Мэри Морстен", "Джонатан Смолл"],
+    "summary": "Дело о пропавшем отце, индийском сокровище, тайном договоре и знаке четырёх."
   },
   {
-    "id": "the_hound_of_the_baskervilles",
-    "title": "The Hound of the Baskervilles",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1900.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262454W"
+    "id": "scandal_in_bohemia",
+    "title": "Скандал в Богемии",
+    "original_title": "A Scandal in Bohemia",
+    "type": "story",
+    "keywords": ["фотография", "король", "Богемия", "Ирен", "Адлер", "шантаж"],
+    "clues": ["компрометирующая фотография", "переодевание", "пожарная тревога", "Ирен Адлер"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Ирен Адлер", "король Богемии"],
+    "summary": "Дело о короле Богемии, компрометирующей фотографии и женщине, сумевшей переиграть Холмса."
   },
   {
-    "id": "the_valley_of_fear",
-    "title": "The Valley of Fear",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1914.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262505W"
+    "id": "blue_carbuncle",
+    "title": "Голубой карбункул",
+    "original_title": "The Adventure of the Blue Carbuncle",
+    "type": "story",
+    "keywords": ["гусь", "камень", "карбункул", "рождество", "шляпа", "драгоценность"],
+    "clues": ["потерянная шляпа", "рождественский гусь", "драгоценный камень", "голубой карбункул"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Генри Бейкер"],
+    "summary": "Рождественское дело о потерянной шляпе, гусе и драгоценном голубом карбункуле."
   },
   {
-    "id": "the_adventures_of_sherlock_holmes_[12_stories]",
-    "title": "The Adventures of Sherlock Holmes [12 stories]",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1892.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262421W"
+    "id": "dancing_men",
+    "title": "Пляшущие человечки",
+    "original_title": "The Adventure of the Dancing Men",
+    "type": "story",
+    "keywords": ["шифр", "человечки", "рисунки", "код", "письмо", "тайна"],
+    "clues": ["загадочные рисунки", "пляшущие человечки", "шифрованные послания", "угроза из прошлого"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Хилтон Кьюбит"],
+    "summary": "Дело о загадочном шифре из пляшущих человечков и тайне, связанной с прошлым женщины."
   },
   {
-    "id": "the_oxford_sherlock_holmes_(adventures_of_sherlock_holmes_/_case-book_of_sherlock_holmes_/_his_last_hour_/_hound_of_the_baskervilles_/_memoirs_of_sherlock_holmes_/_return_of_sherlock_holmes_/_sign_of_four_/_study_in_scarlet_/_valley_of_fear)",
-    "title": "The Oxford Sherlock Holmes (Adventures of Sherlock Holmes / Case-Book of Sherlock Holmes / His Last Hour / Hound of the Baskervilles / Memoirs of Sherlock Holmes / Return of Sherlock Holmes / Sign of Four / Study in Scarlet / Valley of Fear)",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1993.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL1518223W"
+    "id": "six_napoleons",
+    "title": "Шесть Наполеонов",
+    "original_title": "The Adventure of the Six Napoleons",
+    "type": "story",
+    "keywords": ["Наполеон", "бюст", "статуя", "жемчужина", "разбитый", "кража"],
+    "clues": ["разбитые бюсты", "одинаковые статуи", "чёрная жемчужина", "странные нападения"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Лестрейд"],
+    "summary": "Дело о серии странных разрушений бюстов Наполеона, за которыми скрывалась охота за драгоценностью."
   },
   {
-    "id": "the_return_of_sherlock_holmes",
-    "title": "The Return of Sherlock Holmes",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1903.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262477W"
+    "id": "final_problem",
+    "title": "Последнее дело Холмса",
+    "original_title": "The Final Problem",
+    "type": "story",
+    "keywords": ["Мориарти", "водопад", "Рейхенбах", "профессор", "смерть", "борьба"],
+    "clues": ["профессор Мориарти", "Рейхенбахский водопад", "последняя схватка", "записка Холмса"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "профессор Мориарти"],
+    "summary": "Дело о противостоянии Холмса и профессора Мориарти, завершившееся схваткой у Рейхенбахского водопада."
   },
   {
-    "id": "his_last_bow_[8_stories]",
-    "title": "His Last Bow [8 stories]",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1917.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262452W"
+    "id": "empty_house",
+    "title": "Пустой дом",
+    "original_title": "The Adventure of the Empty House",
+    "type": "story",
+    "keywords": ["возвращение", "Холмс", "пустой дом", "снайпер", "манекен", "Моран"],
+    "clues": ["возвращение Холмса", "восковой бюст", "выстрел из пустого дома", "полковник Моран"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "полковник Моран"],
+    "summary": "Дело о возвращении Холмса после Рейхенбаха и ловушке для опасного стрелка."
   },
   {
-    "id": "the_case-book_of_sherlock_holmes",
-    "title": "The Case-Book of Sherlock Holmes",
-    "type": "imported",
-    "keywords": [],
-    "summary": "First published in 1927.",
-    "source": "Open Library",
-    "source_url": "https://openlibrary.org/works/OL262426W"
+    "id": "copper_beeches",
+    "title": "Медные буки",
+    "original_title": "The Adventure of the Copper Beeches",
+    "type": "story",
+    "keywords": ["гувернантка", "волосы", "усадьба", "буки", "пленница", "окно"],
+    "clues": ["странная работа гувернантки", "коротко остриженные волосы", "запретная комната", "пленница в доме"],
+    "characters": ["Шерлок Холмс", "Доктор Ватсон", "Вайолет Хантер"],
+    "summary": "Дело о гувернантке, странных условиях работы в усадьбе и тайне, спрятанной в доме."
   }
 ]
