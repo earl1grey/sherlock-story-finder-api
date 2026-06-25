@@ -1,35 +1,29 @@
-from app.main import get_preferred_explanation, get_preferred_summary
+from app.main import print_matches
 
 
-def test_get_preferred_explanation_uses_english():
-    match = {
-        "explanation_ru": "Совпали улики: змея.",
-        "explanation_en": "Matched clues: snake.",
-    }
+def test_print_matches_outputs_clean_english_text(capsys):
+    matches = [
+        {
+            "display_title": "Пёстрая лента (The Adventure of the Speckled Band)",
+            "similarity": 100,
+            "matched_words": ["night", "snake", "whistle"],
+            "explanation": "Matched clues: night, snake, whistle.",
+            "summary": (
+                "A case about a mysterious death, a whistle at night, "
+                "and a hidden danger inside a room."
+            ),
+        }
+    ]
 
-    assert get_preferred_explanation(match) == "Matched clues: snake."
+    print_matches(matches)
 
+    output = capsys.readouterr().out
 
-def test_get_preferred_explanation_falls_back_to_russian():
-    match = {
-        "explanation_ru": "Совпали улики: змея.",
-    }
-
-    assert get_preferred_explanation(match) == "Совпали улики: змея."
-
-
-def test_get_preferred_summary_uses_english():
-    match = {
-        "summary_ru": "Русское описание.",
-        "summary_en": "English summary.",
-    }
-
-    assert get_preferred_summary(match) == "English summary."
-
-
-def test_get_preferred_summary_falls_back_to_russian():
-    match = {
-        "summary_ru": "Русское описание.",
-    }
-
-    assert get_preferred_summary(match) == "Русское описание."
+    assert "Possible matches:" in output
+    assert "Пёстрая лента (The Adventure of the Speckled Band)" in output
+    assert "similarity: 100%" in output
+    assert "Clues: night, snake, whistle" in output
+    assert "Explanation: Matched clues: night, snake, whistle." in output
+    assert "Summary: A case about a mysterious death" in output
+    assert "Дедукция" not in output
+    assert "Описание" not in output

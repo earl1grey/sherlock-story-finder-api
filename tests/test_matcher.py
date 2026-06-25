@@ -52,11 +52,11 @@ def test_build_explanation():
 def test_match_has_explanation():
     cases = load_cases()
 
-    matches = find_matches("змея свист ночью", cases)
+    matches = find_matches("snake whistle night", cases)
 
     assert len(matches) > 0
     assert "explanation" in matches[0]
-    assert matches[0]["explanation"].startswith("Совпали улики")
+    assert matches[0]["explanation"].startswith("Matched clues")
 
 def test_find_match_by_clue_field():
     cases = load_cases()
@@ -109,30 +109,25 @@ def test_match_has_display_title():
     assert len(matches) > 0
     assert matches[0]["display_title"] == "Пёстрая лента (The Adventure of the Speckled Band)"
 
-def test_build_explanation_en():
-    explanation = build_explanation_en(["snake", "whistle"])
-
-    assert explanation == "Matched clues: snake, whistle."
-
-
-def test_match_has_bilingual_explanations():
+def test_match_has_english_explanation_only():
     cases = load_cases()
 
     matches = find_matches("snake whistle night", cases)
 
     assert len(matches) > 0
-    assert "explanation_ru" in matches[0]
-    assert "explanation_en" in matches[0]
-    assert matches[0]["explanation_ru"].startswith("Совпали улики")
-    assert matches[0]["explanation_en"].startswith("Matched clues")
+    assert matches[0]["explanation"] == "Matched clues: night, snake, whistle."
+    assert "explanation_ru" not in matches[0]
+    assert "explanation_en" not in matches[0]
 
-def test_match_has_bilingual_summaries():
+def test_match_has_english_summary():
     cases = load_cases()
 
     matches = find_matches("snake whistle night", cases)
 
     assert len(matches) > 0
-    assert "summary_ru" in matches[0]
-    assert "summary_en" in matches[0]
-    assert matches[0]["summary_ru"] == "Дело о загадочной смерти девушки, ночном свисте и опасности, скрытой в комнате."
-    assert matches[0]["summary_en"] == "A case about a mysterious death, a whistle at night, and a hidden danger inside a room."
+    assert matches[0]["summary"] == (
+        "A case about a mysterious death, a whistle at night, "
+        "and a hidden danger inside a room."
+    )
+    assert "summary_ru" not in matches[0]
+    assert "summary_en" not in matches[0]

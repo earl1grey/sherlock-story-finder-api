@@ -99,8 +99,8 @@ def find_matches(query, cases, limit=3):
         score = len(matched_words)
 
         if score > 0:
-            explanation_ru = build_explanation(matched_words)
-            explanation_en = build_explanation_en(matched_words)
+            explanation = build_explanation_en(matched_words)
+            summary = case.get("summary_en") or case.get("summary") or "No summary available."
 
             scored_results.append(
                 {
@@ -110,12 +110,8 @@ def find_matches(query, cases, limit=3):
                     "display_title": get_display_title(case),
                     "score": score,
                     "matched_words": matched_words,
-                    "summary": case["summary"],
-                    "summary_ru": case.get("summary"),
-                    "summary_en": case.get("summary_en"),
-                    "explanation": explanation_ru,
-                    "explanation_ru": explanation_ru,
-                    "explanation_en": explanation_en,
+                    "summary": summary,
+                    "explanation": explanation,
                     "source": case.get("source", "local"),
                     "source_type": case.get("source_type", "local"),
                     "source_url": case.get("source_url"),

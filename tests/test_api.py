@@ -132,7 +132,7 @@ def test_get_case_by_id_has_display_title():
 
     assert data["display_title"] == "Пёстрая лента (The Adventure of the Speckled Band)"
 
-def test_match_case_has_bilingual_explanations():
+def test_match_case_returns_clean_english_output():
     response = client.post(
         "/match",
         json={"query": "snake whistle night"},
@@ -143,23 +143,16 @@ def test_match_case_has_bilingual_explanations():
     data = response.json()
     match = data["matches"][0]
 
-    assert "explanation_ru" in match
-    assert "explanation_en" in match
-    assert "similarity" in match
+    assert "explanation" in match
+    assert "summary" in match
 
-def test_match_case_has_bilingual_summaries():
-    response = client.post(
-        "/match",
-        json={"query": "snake whistle night"},
-    )
+    assert "explanation_ru" not in match
+    assert "explanation_en" not in match
+    assert "summary_ru" not in match
+    assert "summary_en" not in match
 
-    assert response.status_code == 200
-
-    data = response.json()
-    match = data["matches"][0]
-
-    assert "summary_ru" in match
-    assert "summary_en" in match
+    assert match["explanation"].startswith("Matched clues")
+    assert match["summary"].startswith("A case about")
 
 def test_match_case_with_external_sources(monkeypatch):
     def fake_search_openlibrary_cases(query, limit=10, use_cache=True):
@@ -177,8 +170,6 @@ def test_match_case_with_external_sources(monkeypatch):
                 "characters": ["Arthur Conan Doyle"],
                 "characters_en": ["Arthur Conan Doyle"],
                 "summary": "External source summary.",
-                "summary_ru": "External source summary.",
-                "summary_en": "External source summary.",
                 "source": "Open Library",
                 "source_type": "external",
                 "source_url": "https://openlibrary.org/works/example",
@@ -204,3 +195,21 @@ def test_match_case_with_external_sources(monkeypatch):
     assert len(data["matches"]) > 0
     assert data["matches"][0]["id"] == "openlibrary_gloria_scott"
     assert data["matches"][0]["source"] == "Open Library"
+
+def test_match_case_returns_clean_english_output():
+    response = client.post(
+        "/match",
+        json={"query": "snake whistle night"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+    match = data["matches"][0]
+
+    assert "explanation" in match
+    assert "summary" in match
+    assert "explanation_ru" not in match
+    assert "explanation_en" not in match
+    assert "summary_ru" not in match
+    assert "summary_en" not in match

@@ -2,24 +2,6 @@ from app.cases import load_cases
 from app.matcher import find_matches
 
 
-def get_preferred_explanation(match):
-    return (
-        match.get("explanation_en")
-        or match.get("explanation")
-        or match.get("explanation_ru")
-        or "No explanation available."
-    )
-
-
-def get_preferred_summary(match):
-    return (
-        match.get("summary_en")
-        or match.get("summary")
-        or match.get("summary_ru")
-        or "No summary available."
-    )
-
-
 def print_matches(matches):
     print("\nPossible matches:")
 
@@ -31,8 +13,8 @@ def print_matches(matches):
             f"similarity: {match['similarity']}%"
         )
         print(f"   Clues: {clues}")
-        print(f"   Explanation: {get_preferred_explanation(match)}")
-        print(f"   Summary: {get_preferred_summary(match)}")
+        print(f"   Explanation: {match['explanation']}")
+        print(f"   Summary: {match['summary']}")
 
 
 def main():
