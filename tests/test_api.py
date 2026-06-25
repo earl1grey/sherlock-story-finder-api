@@ -160,3 +160,47 @@ def test_match_case_has_bilingual_summaries():
 
     assert "summary_ru" in match
     assert "summary_en" in match
+
+def test_match_case_with_external_sources(monkeypatch):
+    def fake_search_openlibrary_cases(query, limit=10):
+        return [
+            {
+                "id": "openlibrary_gloria_scott",
+                "title": "The Gloria Scott",
+                "original_title": "The Gloria Scott",
+                "display_title": "The Gloria Scott",
+                "type": "imported",
+                "keywords": ["gloria", "scott", "ship"],
+                "keywords_en": ["gloria", "scott", "ship"],
+                "clues": [],
+                "clues_en": [],
+                "characters": ["Arthur Conan Doyle"],
+                "characters_en": ["Arthur Conan Doyle"],
+                "summary": "External source summary.",
+                "summary_ru": "External source summary.",
+                "summary_en": "External source summary.",
+                "source": "Open Library",
+                "source_type": "external",
+                "source_url": "https://openlibrary.org/works/example",
+            }
+        ]
+
+    monkeypatch.setattr(
+        "app.api.search_openlibrary_cases",
+        fake_search_openlibrary_cases,
+    )
+
+    response = client.post(
+        "/match?include_external=true",
+        json={"query": "gloria scott ship"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["include_external"] is True
+    assert data["external_count"] == 1
+    assert len(data["matches"]) > 0
+    assert data["matches"][0]["id"] == "openlibrary_gloria_scott"
+    assert data["matches"][0]["source"] == "Open Library"

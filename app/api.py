@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 from app.cases import get_case_by_id, load_cases, with_display_title, with_display_titles
 from app.matcher import find_matches
+from app.external_sources import merge_cases, search_openlibrary_cases
 from scripts.import_openlibrary import add_case, build_case_from_work, fetch_work_by_title
 
 
@@ -47,16 +48,30 @@ def get_case(case_id: str):
 def match_case(
     request: MatchRequest,
     limit: int = Query(default=3, ge=1, le=10),
+    include_external: bool = Query(default=False),
 ):
-    cases = load_cases()
+    local_cases = load_cases()
+    external_cases = []
+
+    cases = local_cases
+
+    if include_external:
+        external_cases = search_openlibrary_cases(
+            request.query,
+            limit=10,
+        )
+        cases = merge_cases(local_cases, external_cases)
+
     matches = find_matches(request.query, cases, limit=limit)
 
     return {
         "query": request.query,
         "limit": limit,
+        "include_external": include_external,
+        "local_count": len(local_cases),
+        "external_count": len(external_cases),
         "matches": matches,
     }
-
 
 @app.post("/import/openlibrary")
 def import_openlibrary_case(request: ImportRequest):

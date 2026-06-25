@@ -52,6 +52,18 @@ def fetch_work_by_title(title):
     return docs[0]
 
 
+def build_source_url(work):
+    key = work.get("key", "")
+
+    if not key:
+        return OPEN_LIBRARY_URL
+
+    if key.startswith("/"):
+        return OPEN_LIBRARY_URL + key
+
+    return f"{OPEN_LIBRARY_URL}/works/{key}"
+
+
 def build_case_from_work(work):
     title = work.get("title", "Unknown title")
     subjects = work.get("subject", [])[:10]
@@ -69,13 +81,20 @@ def build_case_from_work(work):
     return {
         "id": normalize_id(title),
         "title": title,
+        "original_title": title,
         "type": "imported",
         "keywords": subjects[:8],
+        "keywords_en": subjects[:8],
+        "clues": [],
+        "clues_en": [],
+        "characters": ["Arthur Conan Doyle"],
+        "characters_en": ["Arthur Conan Doyle"],
         "summary": summary,
+        "summary_ru": summary,
+        "summary_en": summary,
         "source": "Open Library",
-        "source_url": OPEN_LIBRARY_URL + work.get("key", ""),
+        "source_url": build_source_url(work),
     }
-
 
 def add_case(case):
     cases = load_cases()
