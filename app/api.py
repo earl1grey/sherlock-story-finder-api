@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 from typing import Literal, Optional
 
+from app.vibes import filter_cases_by_vibe, get_all_vibes, normalize_vibe
 from app.cases import get_case_by_id, load_cases, with_display_title, with_display_titles
 from app.matcher import find_matches
 from app.external_sources import merge_cases, search_openlibrary_cases
@@ -51,6 +52,7 @@ def match_case(
     request: MatchRequest,
     limit: int = Query(default=3, ge=1, le=10),
     source: SourceMode = Query(default="local"),
+    vibe: Optional[str] = Query(default=None),
     include_external: Optional[bool] = Query(default=None, deprecated=True),
     use_cache: bool = Query(default=True),
 ):
@@ -76,12 +78,19 @@ def match_case(
     else:
         cases = merge_cases(local_cases, external_cases)
 
+    selected_vibe = None
+
+    if vibe:
+        selected_vibe = normalize_vibe(vibe)
+        cases = filter_cases_by_vibe(cases, selected_vibe)
+
     matches = find_matches(request.query, cases, limit=limit)
 
     return {
         "query": request.query,
         "limit": limit,
         "source": source,
+        "vibe": selected_vibe,
         "include_external": source in ["external", "all"],
         "use_cache": use_cache,
         "local_count": len(local_cases),
@@ -114,4 +123,14 @@ def import_openlibrary_case(request: ImportRequest):
         "imported": True,
         "message": "Case imported successfully.",
         "case": case,
+    }
+
+@app.get("/vibes")
+def get_vibes():
+    cases = load_cases()
+    vibes = get_all_vibes(cases)
+
+    return {
+        "count": len(vibes),
+        "vibes": vibes,
     }

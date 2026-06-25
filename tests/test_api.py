@@ -320,3 +320,44 @@ def test_match_case_keeps_include_external_backward_compatibility(monkeypatch):
     assert data["source"] == "all"
     assert data["include_external"] is True
     assert data["external_count"] == 1
+
+def test_get_vibes():
+    response = client.get("/vibes")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert "creepy" in data["vibes"]
+
+
+def test_match_case_with_vibe_filter():
+    response = client.post(
+        "/match?vibe=creepy&limit=5",
+        json={"query": "scary gothic mystery"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["vibe"] == "creepy"
+    assert len(data["matches"]) > 0
+
+    for match in data["matches"]:
+        assert "creepy" in match["vibes"]
+
+
+def test_match_case_with_russian_vibe_filter():
+    response = client.post(
+        "/match",
+        params={"vibe": "жуткие", "limit": 5},
+        json={"query": "страшные жуткие рассказы"},
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["vibe"] == "creepy"
+    assert len(data["matches"]) > 0
